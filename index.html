@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Кейсы и Подарки - Mini App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .balance {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        
+        .stars {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .case {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .case:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .case-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .case-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .case-cost {
+            color: #FFD700;
+            font-size: 18px;
+        }
+        
+        .demo-btn {
+            background: #4CAF50;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .demo-btn:hover {
+            background: #45a049;
+        }
+        
+        .open-btn {
+            background: #FF9800;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .open-btn:hover {
+            background: #f57c00;
+        }
+        
+        .result {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .reward-icon {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+        
+        .reward-name {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+        
+        .inventory {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .inventory {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🎮</div>
+            <h1>Кейсы и Подарки</h1>
+            <p class="subtitle">Открывай кейсы, получай награды, приглашай друзей!</p>
+        </div>
+        
+        <div class="card">
+            <div class="balance">
+                <span>Ваш баланс:</span>
+                <span class="stars">⭐ <span id="stars-count">1000</span></span>
+            </div>
+            
+            <button class="demo-btn" onclick="openCase('demo')">
+                🎮 Демо-прокрутка (бесплатно)
+            </button>
+        </div>
+        
+        <div class="card">
+            <h2>🎁 Доступные кейсы</h2>
+            <div class="cases-grid">
+                <div class="case" onclick="selectCase('basic')">
+                    <div class="case-icon">⚡</div>
+                    <div class="case-name">Базовый кейс</div>
+                    <div class="case-cost">100 ⭐</div>
+                </div>
+                
+                <div class="case" onclick="selectCase('premium')">
+                    <div class="case-icon">🔥</div>
+                    <div class="case-name">Премиум кейс</div>
+                    <div class="case-cost">500 ⭐</div>
+                </div>
+            </div>
+            
+            <button class="open-btn" onclick="openCase(selectedCase)">
+                Открыть выбранный кейс
+            </button>
+            
+            <div id="result" class="result">
+                <div id="reward-icon" class="reward-icon">🎁</div>
+                <div id="reward-name" class="reward-name"></div>
+                <div id="reward-desc"></div>
+                <div id="reward-value"></div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>🎒 Ваш инвентарь</h2>
+            <div class="inventory" id="inventory">
+                <!-- Сюда добавляются предметы -->
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>👥 Пригласите друзей</h2>
+            <p>Получите 10% от потраченных ими звезд!</p>
+            <p style="margin-top: 10px; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 10px; word-break: break-all;">
+                Ссылка: <span id="referral-link">https://t.me/ваш_бот?start=ref123</span>
+            </p>
+            <button class="demo-btn" onclick="copyLink()" style="margin-top: 15px;">
+                📋 Скопировать ссылку
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 Кейсы и Подарки | Mini App в Telegram</p>
+            <p>Баланс обновляется автоматически</p>
+        </div>
+    </div>
+
+    <script>
+        // Текущий выбранный кейс
+        let selectedCase = 'basic';
+        let userStars = 1000;
+        let inventory = [];
+        
+        // Конфигурация кейсов
+        const cases = {
+            'basic': {
+                name: '⚡ Базовый кейс',
+                cost: 100,
+                rewards: [
+                    {name: '🥉 Бронзовая монета', icon: '🥉', value: 10, chance: 0.5},
+                    {name: '🥈 Серебряная монета', icon: '🥈', value: 50, chance: 0.3},
+                    {name: '🥇 Золотая монета', icon: '🥇', value: 100, chance: 0.15},
+                    {name: '💎 Алмаз', icon: '💎', value: 500, chance: 0.05}
+                ]
+            },
+            'premium': {
+                name: '🔥 Премиум кейс',
+                cost: 500,
+                rewards: [
+                    {name: '🎮 Игровая консоль', icon: '🎮', value: 200, chance: 0.4},
+                    {name: '💻 Ноутбук', icon: '💻', value: 400, chance: 0.3},
+                    {name: '🚗 Спорткар', icon: '🚗', value: 1000, chance: 0.2},
+                    {name: '🏝️ Остров', icon: '🏝️', value: 5000, chance: 0.1}
+                ]
+            }
+        };
+        
+        // Выбор кейса
+        function selectCase(caseId) {
+            selectedCase = caseId;
+            const caseElement = document.querySelectorAll('.case');
+            caseElement.forEach(el => el.style.background = 'rgba(255, 255, 255, 0.15)');
+            event.currentTarget.style.background = 'rgba(255, 255, 255, 0.3)';
+            
+            // Показываем стоимость
+            document.querySelector('.open-btn').textContent = `Открыть кейс за ${cases[caseId].cost} ⭐`;
+        }
+        
+        // Открытие кейса
+        function openCase(caseId) {
+            if (caseId === 'demo') {
+                // Демо-режим - случайный кейс
+                const caseKeys = Object.keys(cases);
+                caseId = caseKeys[Math.floor(Math.random() * caseKeys.length)];
+            }
+            
+            const selected = cases[caseId];
+            
+            if (caseId !== 'demo' && userStars < selected.cost) {
+                alert('❌ Недостаточно звезд!');
+                return;
+            }
+            
+            // Генерация награды
+            const reward = generateReward(selected.rewards);
+            
+            // Обновление баланса (если не демо)
+            if (caseId !== 'demo') {
+                userStars -= selected.cost;
+                document.getElementById('stars-count').textContent = userStars;
+                
+                // Добавление в инвентарь
+                inventory.push({
+                    name: reward.name,
+                    icon: reward.icon,
+                    value: reward.value
+                });
+                updateInventory();
+            }
+            
+            // Показ результата
+            document.getElementById('reward-icon').textContent = reward.icon;
+            document.getElementById('reward-name').textContent = reward.name;
+            document.getElementById('reward-desc').textContent = 
+                `Вы открыли: ${selected.name}`;
+            document.getElementById('reward-value').textContent = 
+                `💰 Стоимость: ${reward.value} ⭐`;
+            document.getElementById('result').style.display = 'block';
+            
+            // Прокрутка к результату
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+            
+            // Анимация
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.animation = 'none';
+            setTimeout(() => {
+                resultDiv.style.animation = 'pulse 0.5s';
+            }, 10);
+            
+            // Отправка данных в Telegram (если доступно)
+            if (window.Telegram && Telegram.WebApp) {
+                Telegram.WebApp.sendData(JSON.stringify({
+                    action: 'case_opened',
+                    case: caseId,
+                    reward: reward.name,
+                    is_demo: caseId === 'demo'
+                }));
+            }
+        }
+        
+        // Генерация награды
+        function generateReward(rewards) {
+            const rand = Math.random();
+            let cumulative = 0;
+            
+            for (const reward of rewards) {
+                cumulative += reward.chance;
+                if (rand <= cumulative) {
+                    return reward;
+                }
+            }
+            return rewards[rewards.length - 1];
+        }
+        
+        // Обновление инвентаря
+        function updateInventory() {
+            const inventoryDiv = document.getElementById('inventory');
+            inventoryDiv.innerHTML = '';
+            
+            if (inventory.length === 0) {
+                inventoryDiv.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Инвентарь пуст</p>';
+                return;
+            }
+            
+            inventory.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'item';
+                itemDiv.innerHTML = `
+                    <div style="font-size: 30px;">${item.icon}</div>
+                    <div style="font-size: 12px; margin-top: 5px;">${item.name}</div>
+                    <div style="color: #FFD700; font-size: 14px;">${item.value} ⭐</div>
+                `;
+                inventoryDiv.appendChild(itemDiv);
+            });
+        }
+        
+        // Копирование реферальной ссылки
+        function copyLink() {
+            const link = document.getElementById('referral-link').textContent;
+            navigator.clipboard.writeText(link)
+                .then(() => alert('✅ Ссылка скопирована!'))
+                .catch(() => {
+                    // Fallback для старых браузеров
+                    const textArea = document.createElement('textarea');
+                    textArea.value = link;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    alert('✅ Ссылка скопирована!');
+                });
+        }
+        
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Выбираем первый кейс по умолчанию
+            selectCase('basic');
+            
+            // Обновляем инвентарь
+            updateInventory();
+            
+            // Если открыто в Telegram Web App
+            if (window.Telegram && Telegram.WebApp) {
+                Telegram.WebApp.ready();
+                Telegram.WebApp.expand();
+                
+                // Получаем данные пользователя
+                const user = Telegram.WebApp.initDataUnsafe.user;
+                if (user) {
+                    document.getElementById('stars-count').textContent = '1500'; // Пример
+                    document.getElementById('referral-link').textContent = 
+                        `https://t.me/${Telegram.WebApp.initDataUnsafe.user.username}?start=ref${user.id}`;
+                }
+            }
+        });
+        
+        // Добавляем стиль анимации
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
