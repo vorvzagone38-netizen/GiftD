@@ -126,12 +126,10 @@
             display: flex;
             gap: 15px;
             margin-bottom: 15px;
-            flex-wrap: wrap;
         }
 
         .case-card {
             flex: 1;
-            min-width: 150px;
             background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
             border: 2px solid #00adb5;
             border-radius: 15px;
@@ -703,195 +701,6 @@
             background: #2196F3;
         }
 
-        /* Новые стили для Джекпота */
-        .jackpot-section {
-            background: linear-gradient(135deg, #2a1a3e 0%, #1a1a2e 100%);
-            border: 2px solid #ffd700;
-            border-radius: 15px;
-            padding: 20px;
-            margin: 20px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .jackpot-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .jackpot-icon {
-            font-size: 30px;
-            animation: pulse 2s infinite;
-        }
-
-        .jackpot-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #ffd700;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-        }
-
-        .jackpot-amount {
-            text-align: center;
-            font-size: 36px;
-            font-weight: bold;
-            color: #ffd700;
-            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
-            margin: 10px 0;
-            padding: 10px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            border: 2px solid rgba(255, 215, 0, 0.3);
-        }
-
-        .jackpot-progress {
-            margin: 15px 0;
-        }
-
-        .jackpot-progress-bar {
-            height: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .jackpot-progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #ff9800, #ffd700);
-            border-radius: 5px;
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-
-        .jackpot-info {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            color: #bbbbbb;
-            margin-top: 5px;
-        }
-
-        .jackpot-timer {
-            text-align: center;
-            font-size: 14px;
-            color: #00adb5;
-            margin: 10px 0;
-            padding: 8px;
-            background: rgba(0, 173, 181, 0.1);
-            border-radius: 8px;
-        }
-
-        .jackpot-button {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(90deg, #ffd700 0%, #ff9800 100%);
-            border: none;
-            border-radius: 10px;
-            color: #1a1a2e;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            margin-top: 10px;
-        }
-
-        .jackpot-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
-        }
-
-        .jackpot-button:disabled {
-            background: #666;
-            color: #999;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .jackpot-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .jackpot-stat {
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 8px;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .jackpot-stat-value {
-            font-size: 18px;
-            font-weight: bold;
-            color: #ffd700;
-            margin-bottom: 5px;
-        }
-
-        .jackpot-stat-label {
-            font-size: 12px;
-            color: #bbbbbb;
-        }
-
-        .jackpot-winners {
-            margin-top: 20px;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-
-        .jackpot-winner-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px;
-            margin: 5px 0;
-            background: rgba(255, 215, 0, 0.1);
-            border-radius: 8px;
-        }
-
-        .winner-name {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .winner-amount {
-            color: #ffd700;
-            font-weight: bold;
-        }
-
-        .jackpot-ticket {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: #ff9800;
-            color: white;
-            font-size: 12px;
-            padding: 3px 8px;
-            border-radius: 10px;
-            font-weight: bold;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-
-        @keyframes jackpotWin {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); }
-        }
-
-        .jackpot-win-animation {
-            animation: jackpotWin 0.5s ease 3;
-        }
-
         /* Анимации */
         @keyframes fadeIn {
             from { opacity: 0; }
@@ -915,6 +724,148 @@
             60% {transform: translateY(-10px);}
         }
 
+        /* НОВАЯ АНИМАЦИЯ ПРОКРУТКИ КЕЙСА */
+        .case-animation-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 5000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .case-animation-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        .case-animation-container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            border: 3px solid #00adb5;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            max-height: 80vh;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-wheel {
+            display: flex;
+            overflow: hidden;
+            width: 100%;
+            height: 200px;
+            margin: 20px 0;
+            position: relative;
+            border-radius: 15px;
+            border: 3px solid #ff9800;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .case-wheel-items {
+            display: flex;
+            transition: transform 2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+            height: 100%;
+        }
+
+        .case-wheel-item {
+            min-width: 200px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+        }
+
+        .case-wheel-item-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .case-wheel-item-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .case-wheel-item-value {
+            color: #ff9800;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .case-wheel-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 100%;
+            background: #ff9800;
+            box-shadow: 0 0 20px #ff9800;
+            z-index: 10;
+        }
+
+        .case-wheel-indicator:before {
+            content: '▼';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff9800;
+            font-size: 24px;
+            text-shadow: 0 0 10px #ff9800;
+        }
+
+        .animation-progress {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .animation-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00adb5, #ff9800);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 2s linear;
+        }
+
+        .animation-title {
+            font-size: 24px;
+            color: #00adb5;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .skip-animation-btn {
+            background: #666;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .skip-animation-btn:hover {
+            background: #888;
+        }
+
         /* Адаптивность */
         @media (min-width: 768px) {
             .container {
@@ -925,10 +876,6 @@
             
             .deposit-grid {
                 grid-template-columns: repeat(3, 1fr);
-            }
-            
-            .jackpot-stats {
-                grid-template-columns: repeat(4, 1fr);
             }
         }
     </style>
@@ -955,62 +902,6 @@
             <!-- Раздел Кейсы -->
             <div id="cases-section" class="section active">
                 <h2 style="text-align: center; margin-bottom: 20px; color: #00adb5;">🎁 ВЫБЕРИТЕ КЕЙС</h2>
-                
-                <!-- Джекпот -->
-                <div class="jackpot-section" id="jackpot-section">
-                    <div class="jackpot-header">
-                        <div class="jackpot-icon">💰</div>
-                        <div class="jackpot-title">ДЖЕКПОТ</div>
-                    </div>
-                    
-                    <div class="jackpot-amount" id="jackpot-amount">
-                        15,750 ⭐
-                    </div>
-                    
-                    <div class="jackpot-progress">
-                        <div class="jackpot-progress-bar">
-                            <div class="jackpot-progress-fill" id="jackpot-progress" style="width: 75%"></div>
-                        </div>
-                        <div class="jackpot-info">
-                            <span>Текущий: 15,750 ⭐</span>
-                            <span>Цель: 20,000 ⭐</span>
-                        </div>
-                    </div>
-                    
-                    <div class="jackpot-timer" id="jackpot-timer">
-                        🕒 Следующий розыгрыш: <span id="jackpot-time">02:15:30</span>
-                    </div>
-                    
-                    <div class="jackpot-stats">
-                        <div class="jackpot-stat">
-                            <div class="jackpot-stat-value" id="jackpot-tickets">3</div>
-                            <div class="jackpot-stat-label">Ваши билеты</div>
-                        </div>
-                        <div class="jackpot-stat">
-                            <div class="jackpot-stat-value" id="jackpot-chance">0.15%</div>
-                            <div class="jackpot-stat-label">Шанс на победу</div>
-                        </div>
-                        <div class="jackpot-stat">
-                            <div class="jackpot-stat-value" id="jackpot-players">1,247</div>
-                            <div class="jackpot-stat-label">Игроков</div>
-                        </div>
-                        <div class="jackpot-stat">
-                            <div class="jackpot-stat-value" id="last-winner">8,450</div>
-                            <div class="jackpot-stat-label">Последний выигрыш</div>
-                        </div>
-                    </div>
-                    
-                    <button class="jackpot-button" id="jackpot-buy-button" onclick="buyJackpotTicket()">
-                        🎫 КУПИТЬ БИЛЕТ (100 ⭐)
-                    </button>
-                    
-                    <div class="jackpot-winners" id="jackpot-winners">
-                        <div style="text-align: center; color: #bbbbbb; margin: 10px 0;">
-                            Последние победители:
-                        </div>
-                        <!-- Победители будут добавлены динамически -->
-                    </div>
-                </div>
                 
                 <!-- Обычные кейсы -->
                 <div class="case-row">
@@ -1207,80 +1098,6 @@
                     </button>
                 </div>
             </div>
-
-            <!-- Новый раздел Джекпот -->
-            <div id="jackpot-page-section" class="section">
-                <h2 style="text-align: center; margin-bottom: 20px; color: #ffd700;">💰 ДЖЕКПОТ</h2>
-                
-                <div class="jackpot-section">
-                    <div class="jackpot-header">
-                        <div class="jackpot-icon">🏆</div>
-                        <div class="jackpot-title">СУПЕР ДЖЕКПОТ</div>
-                    </div>
-                    
-                    <div class="jackpot-amount" id="jackpot-page-amount">
-                        15,750 ⭐
-                    </div>
-                    
-                    <div class="jackpot-timer" id="jackpot-page-timer">
-                        🕒 Следующий розыгрыш: <span id="jackpot-page-time">02:15:30</span>
-                    </div>
-                    
-                    <div style="text-align: center; margin: 20px 0; padding: 15px; background: rgba(255, 215, 0, 0.1); border-radius: 10px;">
-                        <h3 style="color: #ffd700; margin-bottom: 10px;">🎯 КАК ЭТО РАБОТАЕТ?</h3>
-                        <p style="color: #bbbbbb; margin-bottom: 10px;">
-                            1. С каждого платного кейса 5% идет в джекпот<br>
-                            2. Купите билеты для участия в розыгрыше<br>
-                            3. Чем больше билетов - тем выше шанс на победу<br>
-                            4. Розыгрыш каждые 3 часа или при достижении 20,000 ⭐
-                        </p>
-                    </div>
-                    
-                    <div class="jackpot-stats">
-                        <div class="jackpot-stat">
-                            <div class="jackpot-stat-value" id="jackpot-page-tickets">3</div>
-                            <div class="jackpot-stat-label">Ваши билеты</div>
-                        </div>
-                        <div class="jackpot-stat">
-                            <div class="jackpot-stat-value" id="jackpot-page-chance">0.15%</div>
-                            <div class="jackpot-stat-label">Шанс на победу</div>
-                        </div>
-                        <div class="jackpot-stat">
-                            <div class="jackpot-stat-value" id="total-tickets">45,820</div>
-                            <div class="jackpot-stat-label">Всего билетов</div>
-                        </div>
-                        <div class="jackpot-stat">
-                            <div class="jackpot-stat-value" id="next-draw">3 ч</div>
-                            <div class="jackpot-stat-label">Следующий розыгрыш</div>
-                        </div>
-                    </div>
-                    
-                    <div style="margin: 20px 0;">
-                        <h3 style="color: #ffd700; margin-bottom: 10px;">🎫 КУПИТЬ БИЛЕТЫ</h3>
-                        <div class="quantity-controls">
-                            <button class="quantity-btn" onclick="changeJackpotQuantity(-1)">-</button>
-                            <input type="number" class="quantity-input" id="jackpot-quantity-input" 
-                                   value="1" min="1" max="100" onchange="updateJackpotPurchase()">
-                            <button class="quantity-btn" onclick="changeJackpotQuantity(1)">+</button>
-                        </div>
-                        <div style="text-align: center; margin: 10px 0; color: #bbbbbb;">
-                            <span id="jackpot-ticket-cost">100 ⭐ за билет</span>
-                            <br>
-                            <span id="jackpot-total-cost">Итого: 100 ⭐</span>
-                        </div>
-                        <button class="jackpot-button" onclick="buyJackpotTickets()">
-                            🎫 КУПИТЬ БИЛЕТЫ
-                        </button>
-                    </div>
-                    
-                    <div class="jackpot-winners">
-                        <h3 style="color: #ffd700; margin-bottom: 10px;">🏆 ПОСЛЕДНИЕ ПОБЕДИТЕЛИ</h3>
-                        <div id="jackpot-winners-list">
-                            <!-- Победители будут добавлены динамически -->
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
 
         <!-- Нижнее меню -->
@@ -1297,13 +1114,13 @@
                 <i>📜</i>
                 История
             </button>
-            <button class="nav-btn" onclick="showSection('jackpot-page')">
-                <i>💰</i>
-                Джекпот
-            </button>
             <button class="nav-btn" onclick="showSection('friends')">
                 <i>👥</i>
                 Друзья
+            </button>
+            <button class="nav-btn" onclick="showSection('deposit')">
+                <i>💰</i>
+                Пополнить
             </button>
         </div>
     </div>
@@ -1315,14 +1132,16 @@
         </div>
     </div>
 
+    <!-- НОВАЯ АНИМАЦИЯ ПРОКРУТКИ -->
+    <div class="case-animation-overlay" id="case-animation-overlay">
+        <div class="case-animation-container" id="case-animation-container">
+            <!-- Контент будет генерироваться динамически -->
+        </div>
+    </div>
+
     <!-- Окно результатов -->
     <div class="result-overlay" id="result-overlay">
         <div class="result-container" id="result-container"></div>
-    </div>
-
-    <!-- Окно результатов джекпота -->
-    <div class="result-overlay" id="jackpot-result-overlay">
-        <div class="result-container" id="jackpot-result-container"></div>
     </div>
 
     <!-- Уведомление -->
@@ -1336,7 +1155,6 @@
                 cost: 1150,
                 color: "#00adb5",
                 icon: "⚰️",
-                jackpotContribution: 0.05,
                 rewards: [
                     { name: "👻 Призрак", chance: 0.4, value: 500 },
                     { name: "⚰️ Гроб", chance: 0.3, value: 800 },
@@ -1349,7 +1167,6 @@
                 cost: 0,
                 color: "#ff9800",
                 icon: "🎁",
-                jackpotContribution: 0,
                 rewards: [
                     { name: "🎁 Обычный подарок", chance: 0.5, value: 100 },
                     { name: "🎁 Редкий подарок", chance: 0.3, value: 250 },
@@ -1363,7 +1180,6 @@
                 color: "#4CAF50",
                 icon: "⛏️",
                 type: "limited",
-                jackpotContribution: 0.05,
                 rewards: [
                     { name: "⛏️ Медная кирка", chance: 0.5, value: 150 },
                     { name: "⛏️ Железная кирка", chance: 0.3, value: 300 },
@@ -1377,7 +1193,6 @@
                 color: "#9c27b0",
                 icon: "🏆",
                 type: "limited",
-                jackpotContribution: 0.05,
                 rewards: [
                     { name: "🥉 Бронзовая медаль", chance: 0.5, value: 250 },
                     { name: "🥈 Серебряная медаль", chance: 0.3, value: 500 },
@@ -1385,17 +1200,6 @@
                     { name: "👑 Корона чемпиона", chance: 0.05, value: 2500 }
                 ]
             }
-        };
-
-        // ===================== ДЖЕКПОТ КОНФИГ =====================
-        const jackpotConfig = {
-            ticketPrice: 100,
-            contributionPercentage: 0.05,
-            maxAmount: 20000,
-            drawInterval: 3 * 60 * 60 * 1000,
-            minPlayers: 10,
-            nextDrawTime: null,
-            winnersToShow: 10
         };
 
         // ===================== СОСТОЯНИЕ =====================
@@ -1415,22 +1219,7 @@
             promoCode: "GIFT" + Math.floor(1000 + Math.random() * 9000),
             lastDailyBonus: null,
             userId: null,
-            usedPromoCodes: [],
-            jackpot: {
-                currentAmount: 15750,
-                tickets: 3,
-                totalTickets: 45820,
-                totalPlayers: 1247,
-                nextDraw: null,
-                lastWinners: [
-                    { name: "Игрок #5421", amount: 8450, timestamp: Date.now() - 86400000 },
-                    { name: "Игрок #3124", amount: 9200, timestamp: Date.now() - 172800000 },
-                    { name: "Игрок #7892", amount: 7500, timestamp: Date.now() - 259200000 }
-                ],
-                myTickets: [],
-                contributionHistory: []
-            },
-            jackpotPurchaseQuantity: 1
+            usedPromoCodes: []
         };
 
         // ===================== ОСНОВНЫЕ ФУНКЦИИ =====================
@@ -1454,6 +1243,9 @@
             // Скрыть настройки кейса
             document.getElementById('case-settings-section').classList.remove('active');
             
+            // Скрыть анимацию
+            document.getElementById('case-animation-overlay').classList.remove('active');
+            
             // Обновить активные кнопки меню
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('active');
@@ -1465,7 +1257,7 @@
                 sectionElement.classList.add('active');
                 
                 // Найти и активировать соответствующую кнопку меню
-                const navBtn = document.querySelector(`.nav-btn[onclick*="${sectionId}"]`);
+                const navBtn = document.querySelector(`.nav-btn[onclick="showSection('${sectionId}')"]`);
                 if (navBtn) {
                     navBtn.classList.add('active');
                 }
@@ -1480,9 +1272,6 @@
                 updateHistory();
             } else if (sectionId === 'cases') {
                 updateCaseSelection();
-                updateJackpotDisplay();
-            } else if (sectionId === 'jackpot-page') {
-                updateJackpotPage();
             }
         }
 
@@ -1628,6 +1417,7 @@
                 option.classList.remove('selected');
             });
             
+            // Найти и выделить выбранную опцию
             const options = document.querySelectorAll('.animation-option');
             if (type === 'normal') {
                 options[0].classList.add('selected');
@@ -1673,12 +1463,138 @@
         }
 
         function updateCaseSelection() {
+            // Сбросить выделение кейсов
             document.querySelectorAll('.case-card').forEach(card => {
                 card.classList.remove('selected');
                 if (card.dataset.caseId === state.selectedCase) {
                     card.classList.add('selected');
                 }
             });
+        }
+
+        // ===================== НОВАЯ АНИМАЦИЯ ПРОКРУТКИ КЕЙСА =====================
+        function showCaseAnimation(rewards, caseData) {
+            const overlay = document.getElementById('case-animation-overlay');
+            const container = document.getElementById('case-animation-container');
+            
+            // Создать много элементов для плавной прокрутки
+            let wheelItemsHTML = '';
+            const repeatedItems = 20; // Множитель для плавной анимации
+            
+            // Создать список всех наград (повторенный несколько раз)
+            const allRewards = [];
+            for (let i = 0; i < repeatedItems; i++) {
+                // Перемешать награды для каждого повторения
+                const shuffledRewards = [...caseData.rewards].sort(() => Math.random() - 0.5);
+                allRewards.push(...shuffledRewards);
+            }
+            
+            // Добавить выигрышные награды в конце
+            rewards.forEach(reward => {
+                allRewards.push(reward);
+            });
+            
+            // Создать HTML для колеса
+            allRewards.forEach((reward, index) => {
+                wheelItemsHTML += `
+                    <div class="case-wheel-item">
+                        <div class="case-wheel-item-icon">${reward.name.split(' ')[0]}</div>
+                        <div class="case-wheel-item-name">${reward.name}</div>
+                        <div class="case-wheel-item-value">${reward.value} ⭐</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = `
+                <div class="animation-title">🎰 ОТКРЫТИЕ КЕЙСА: ${caseData.name}</div>
+                
+                <div class="case-wheel">
+                    <div class="case-wheel-items" id="case-wheel-items">
+                        ${wheelItemsHTML}
+                    </div>
+                    <div class="case-wheel-indicator"></div>
+                </div>
+                
+                <div class="animation-progress">
+                    <div class="animation-progress-fill" id="animation-progress-fill"></div>
+                </div>
+                
+                <button class="skip-animation-btn" id="skip-animation-btn" onclick="skipAnimation()">
+                    ⏩ Пропустить анимацию
+                </button>
+            `;
+            
+            overlay.classList.add('active');
+            
+            // Запустить анимацию
+            startCaseAnimation(rewards, caseData);
+        }
+
+        function startCaseAnimation(rewards, caseData) {
+            const wheelItems = document.getElementById('case-wheel-items');
+            const progressFill = document.getElementById('animation-progress-fill');
+            const skipButton = document.getElementById('skip-animation-btn');
+            
+            if (!wheelItems || !progressFill) return;
+            
+            // Определить длительность анимации в зависимости от выбранного типа
+            const duration = state.selectedAnimation === 'fast' ? 1000 : 2000;
+            const stepDuration = 50;
+            const steps = duration / stepDuration;
+            let currentStep = 0;
+            
+            // Вычислить финальную позицию (последние награды)
+            const totalItems = wheelItems.children.length;
+            const itemWidth = 200; // Ширина одного элемента
+            const rewardCount = rewards.length;
+            const finalPosition = -(totalItems * itemWidth) + (rewardCount * itemWidth);
+            
+            // Анимация прогресса
+            const progressInterval = setInterval(() => {
+                currentStep++;
+                const progress = (currentStep / steps) * 100;
+                progressFill.style.width = `${progress}%`;
+                
+                // Медленно увеличивать скорость в начале и замедлять в конце
+                const easeFactor = 1 - Math.cos((progress / 100) * Math.PI / 2);
+                const currentPosition = finalPosition * easeFactor;
+                wheelItems.style.transform = `translateX(${currentPosition}px)`;
+                
+                if (currentStep >= steps) {
+                    clearInterval(progressInterval);
+                    // Показать результат после анимации
+                    setTimeout(() => {
+                        showResults(rewards, caseData.cost * state.selectedQuantity, caseData.name);
+                        document.getElementById('case-animation-overlay').classList.remove('active');
+                    }, 500);
+                }
+            }, stepDuration);
+            
+            // Сохранить интервал для возможности пропуска
+            window.currentAnimationInterval = progressInterval;
+        }
+
+        function skipAnimation() {
+            // Остановить анимацию
+            if (window.currentAnimationInterval) {
+                clearInterval(window.currentAnimationInterval);
+            }
+            
+            // Сразу показать результат
+            const caseData = casesConfig[state.selectedCase];
+            if (!caseData) return;
+            
+            // Скрыть анимацию
+            document.getElementById('case-animation-overlay').classList.remove('active');
+            
+            // Показать результаты
+            const rewards = [];
+            for (let i = 0; i < state.selectedQuantity; i++) {
+                const reward = generateReward(caseData.rewards);
+                rewards.push(reward);
+            }
+            
+            showResults(rewards, caseData.cost * state.selectedQuantity, caseData.name);
         }
 
         // ===================== ОТКРЫТИЕ КЕЙСОВ =====================
@@ -1698,7 +1614,19 @@
                 return;
             }
             
-            processCaseOpening(caseData, totalCost);
+            // Показать анимацию перед открытием кейса
+            const rewards = [];
+            for (let i = 0; i < state.selectedQuantity; i++) {
+                const reward = generateReward(caseData.rewards);
+                rewards.push(reward);
+            }
+            
+            showCaseAnimation(rewards, caseData);
+            
+            // После анимации обработать открытие кейса
+            setTimeout(() => {
+                processCaseOpening(caseData, totalCost);
+            }, state.selectedAnimation === 'fast' ? 1100 : 2100);
         }
 
         function processCaseOpening(caseData, totalCost) {
@@ -1706,17 +1634,11 @@
             if (totalCost > 0) {
                 state.balance -= totalCost;
                 state.totalSpent += totalCost;
-                
-                // Добавить в джекпот (5% от стоимости кейса)
-                if (caseData.jackpotContribution && caseData.jackpotContribution > 0) {
-                    const jackpotAddition = Math.floor(totalCost * caseData.jackpotContribution);
-                    addToJackpot(jackpotAddition);
-                }
             }
             
             state.casesOpened += state.selectedQuantity;
             
-            // Генерация наград
+            // Генерация наград (уже сгенерированы для анимации, но нужно добавить в инвентарь)
             const rewards = [];
             for (let i = 0; i < state.selectedQuantity; i++) {
                 const reward = generateReward(caseData.rewards);
@@ -1730,9 +1652,7 @@
             }
             
             saveState();
-            showResults(rewards, totalCost, caseData.name);
             updateUI();
-            updateJackpotDisplay();
         }
 
         function generateReward(rewards) {
@@ -1775,6 +1695,7 @@
                 date: new Date().toLocaleString()
             });
             
+            // Ограничить историю 50 записями
             if (state.history.length > 50) {
                 state.history.pop();
             }
@@ -1894,429 +1815,6 @@
             overlay.classList.add('active');
         }
 
-        // ===================== ДЖЕКПОТ ФУНКЦИИ =====================
-        function updateJackpotDisplay() {
-            const progress = (state.jackpot.currentAmount / jackpotConfig.maxAmount) * 100;
-            
-            // Обновить основной дисплей на странице кейсов
-            const jackpotAmount = document.getElementById('jackpot-amount');
-            const jackpotProgress = document.getElementById('jackpot-progress');
-            const jackpotTickets = document.getElementById('jackpot-tickets');
-            const jackpotPlayers = document.getElementById('jackpot-players');
-            const jackpotChance = document.getElementById('jackpot-chance');
-            const lastWinner = document.getElementById('last-winner');
-            
-            if (jackpotAmount) jackpotAmount.textContent = state.jackpot.currentAmount.toLocaleString() + ' ⭐';
-            if (jackpotProgress) jackpotProgress.style.width = progress + '%';
-            if (jackpotTickets) jackpotTickets.textContent = state.jackpot.tickets;
-            if (jackpotPlayers) jackpotPlayers.textContent = state.jackpot.totalPlayers;
-            
-            // Рассчитать шанс на победу
-            const chance = state.jackpot.tickets > 0 ? 
-                ((state.jackpot.tickets / state.jackpot.totalTickets) * 100).toFixed(2) : 0;
-            if (jackpotChance) jackpotChance.textContent = chance + '%';
-            
-            // Показать последнего победителя
-            if (lastWinner && state.jackpot.lastWinners.length > 0) {
-                lastWinner.textContent = state.jackpot.lastWinners[0].amount.toLocaleString();
-            }
-            
-            // Обновить таймер
-            updateJackpotTimer();
-            
-            // Обновить список победителей
-            updateJackpotWinners();
-            
-            // Обновить кнопку покупки билета
-            const buyButton = document.getElementById('jackpot-buy-button');
-            if (buyButton) {
-                if (state.balance < jackpotConfig.ticketPrice) {
-                    buyButton.disabled = true;
-                    buyButton.textContent = `НЕ ХВАТАЕТ ${jackpotConfig.ticketPrice - state.balance} ⭐`;
-                } else {
-                    buyButton.disabled = false;
-                    buyButton.textContent = `🎫 КУПИТЬ БИЛЕТ (${jackpotConfig.ticketPrice} ⭐)`;
-                }
-            }
-        }
-
-        function updateJackpotPage() {
-            // Обновить страницу джекпота
-            const pageAmount = document.getElementById('jackpot-page-amount');
-            const pageTickets = document.getElementById('jackpot-page-tickets');
-            const totalTickets = document.getElementById('total-tickets');
-            const pageChance = document.getElementById('jackpot-page-chance');
-            const nextDraw = document.getElementById('next-draw');
-            
-            if (pageAmount) pageAmount.textContent = state.jackpot.currentAmount.toLocaleString() + ' ⭐';
-            if (pageTickets) pageTickets.textContent = state.jackpot.tickets;
-            if (totalTickets) totalTickets.textContent = state.jackpot.totalTickets.toLocaleString();
-            
-            // Рассчитать шанс на победу
-            const chance = state.jackpot.tickets > 0 ? 
-                ((state.jackpot.tickets / state.jackpot.totalTickets) * 100).toFixed(2) : 0;
-            if (pageChance) pageChance.textContent = chance + '%';
-            
-            // Обновить таймер
-            updateJackpotTimer();
-            
-            // Обновить следующий розыгрыш
-            if (nextDraw) {
-                const timeLeft = state.jackpot.nextDraw - Date.now();
-                const hours = Math.floor(timeLeft / (1000 * 60 * 60));
-                nextDraw.textContent = `${hours} ч`;
-            }
-            
-            // Обновить список победителей
-            updateJackpotWinnersList();
-            
-            // Обновить стоимость покупки
-            updateJackpotPurchase();
-        }
-
-        function updateJackpotTimer() {
-            if (!state.jackpot.nextDraw) {
-                state.jackpot.nextDraw = Date.now() + jackpotConfig.drawInterval;
-            }
-            
-            const now = Date.now();
-            const timeLeft = state.jackpot.nextDraw - now;
-            
-            if (timeLeft <= 0) {
-                drawJackpot();
-                return;
-            }
-            
-            const hours = Math.floor(timeLeft / (1000 * 60 * 60));
-            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
-            
-            const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            
-            const timer1 = document.getElementById('jackpot-time');
-            const timer2 = document.getElementById('jackpot-page-time');
-            
-            if (timer1) timer1.textContent = timeString;
-            if (timer2) timer2.textContent = timeString;
-        }
-
-        function updateJackpotWinners() {
-            const container = document.getElementById('jackpot-winners');
-            if (!container) return;
-            
-            if (state.jackpot.lastWinners.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align: center; color: #bbbbbb; padding: 20px;">
-                        Победителей пока нет
-                    </div>
-                `;
-                return;
-            }
-            
-            let winnersHTML = '';
-            state.jackpot.lastWinners.slice(0, 5).forEach(winner => {
-                winnersHTML += `
-                    <div class="jackpot-winner-item">
-                        <div class="winner-name">
-                            <div>👤</div>
-                            <div>${winner.name}</div>
-                        </div>
-                        <div class="winner-amount">${winner.amount.toLocaleString()} ⭐</div>
-                    </div>
-                `;
-            });
-            
-            container.innerHTML = `
-                <div style="text-align: center; color: #bbbbbb; margin: 10px 0;">
-                    Последние победители:
-                </div>
-                ${winnersHTML}
-            `;
-        }
-
-        function updateJackpotWinnersList() {
-            const container = document.getElementById('jackpot-winners-list');
-            if (!container) return;
-            
-            if (state.jackpot.lastWinners.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align: center; color: #bbbbbb; padding: 20px;">
-                        🏆 Будьте первым победителем!
-                    </div>
-                `;
-                return;
-            }
-            
-            let winnersHTML = '';
-            state.jackpot.lastWinners.forEach((winner, index) => {
-                const date = new Date(winner.timestamp).toLocaleDateString();
-                winnersHTML += `
-                    <div class="jackpot-winner-item">
-                        <div class="winner-name">
-                            <div>${index + 1}.</div>
-                            <div>${winner.name}</div>
-                            <div style="font-size: 11px; color: #bbbbbb;">${date}</div>
-                        </div>
-                        <div class="winner-amount">${winner.amount.toLocaleString()} ⭐</div>
-                    </div>
-                `;
-            });
-            
-            container.innerHTML = winnersHTML;
-        }
-
-        function buyJackpotTicket() {
-            if (state.balance < jackpotConfig.ticketPrice) {
-                showNotification(`Недостаточно звезд! Нужно ${jackpotConfig.ticketPrice} ⭐`, "error");
-                return;
-            }
-            
-            // Списать баланс
-            state.balance -= jackpotConfig.ticketPrice;
-            state.totalSpent += jackpotConfig.ticketPrice;
-            
-            // Добавить билет
-            state.jackpot.tickets += 1;
-            state.jackpot.totalTickets += 1;
-            
-            // Добавить билет в личный список
-            state.jackpot.myTickets.push({
-                id: Date.now(),
-                timestamp: Date.now()
-            });
-            
-            // Добавить в историю
-            addToHistory('jackpot_ticket', `Куплен билет джекпота`, -jackpotConfig.ticketPrice);
-            
-            // Обновить UI
-            saveState();
-            updateUI();
-            updateJackpotDisplay();
-            
-            showNotification(`Билет джекпота куплен! Теперь у вас ${state.jackpot.tickets} билетов`, "success");
-        }
-
-        function changeJackpotQuantity(delta) {
-            let newQuantity = state.jackpotPurchaseQuantity + delta;
-            newQuantity = Math.max(1, Math.min(100, newQuantity));
-            
-            state.jackpotPurchaseQuantity = newQuantity;
-            
-            const input = document.getElementById('jackpot-quantity-input');
-            if (input) {
-                input.value = newQuantity;
-            }
-            
-            updateJackpotPurchase();
-        }
-
-        function updateJackpotPurchase() {
-            const input = document.getElementById('jackpot-quantity-input');
-            if (input) {
-                const value = parseInt(input.value);
-                if (!isNaN(value)) {
-                    state.jackpotPurchaseQuantity = Math.max(1, Math.min(100, value));
-                    input.value = state.jackpotPurchaseQuantity;
-                }
-            }
-            
-            const totalCost = state.jackpotPurchaseQuantity * jackpotConfig.ticketPrice;
-            const ticketCost = document.getElementById('jackpot-ticket-cost');
-            const totalCostDisplay = document.getElementById('jackpot-total-cost');
-            
-            if (ticketCost) ticketCost.textContent = `${jackpotConfig.ticketPrice} ⭐ за билет`;
-            if (totalCostDisplay) totalCostDisplay.textContent = `Итого: ${totalCost} ⭐`;
-        }
-
-        function buyJackpotTickets() {
-            const quantity = state.jackpotPurchaseQuantity;
-            const totalCost = quantity * jackpotConfig.ticketPrice;
-            
-            if (state.balance < totalCost) {
-                showNotification(`Недостаточно звезд! Нужно ${totalCost} ⭐`, "error");
-                return;
-            }
-            
-            // Списать баланс
-            state.balance -= totalCost;
-            state.totalSpent += totalCost;
-            
-            // Добавить билеты
-            state.jackpot.tickets += quantity;
-            state.jackpot.totalTickets += quantity;
-            
-            // Добавить билеты в личный список
-            for (let i = 0; i < quantity; i++) {
-                state.jackpot.myTickets.push({
-                    id: Date.now() + i,
-                    timestamp: Date.now()
-                });
-            }
-            
-            // Добавить в историю
-            addToHistory('jackpot_ticket', `Куплено ${quantity} билетов джекпота`, -totalCost);
-            
-            // Обновить UI
-            saveState();
-            updateUI();
-            updateJackpotDisplay();
-            updateJackpotPage();
-            
-            showNotification(`Куплено ${quantity} билетов джекпота!`, "success");
-        }
-
-        function addToJackpot(amount) {
-            state.jackpot.currentAmount += amount;
-            
-            // Добавить в историю вкладов
-            state.jackpot.contributionHistory.push({
-                amount: amount,
-                timestamp: Date.now(),
-                source: 'case_open'
-            });
-            
-            // Проверить, достигнут ли максимум
-            if (state.jackpot.currentAmount >= jackpotConfig.maxAmount) {
-                setTimeout(drawJackpot, 1000);
-            }
-            
-            updateJackpotDisplay();
-            saveState();
-        }
-
-        function drawJackpot() {
-            if (state.jackpot.totalTickets === 0 || state.jackpot.currentAmount === 0) {
-                state.jackpot.nextDraw = Date.now() + jackpotConfig.drawInterval;
-                updateJackpotTimer();
-                return;
-            }
-            
-            // Симуляция выбора победителя
-            const winnerTicketIndex = Math.floor(Math.random() * state.jackpot.totalTickets);
-            const isWinner = winnerTicketIndex < state.jackpot.tickets;
-            const winAmount = state.jackpot.currentAmount;
-            
-            // Создать имя победителя
-            const winnerName = isWinner ? "ВЫ" : `Игрок #${Math.floor(Math.random() * 10000)}`;
-            
-            // Добавить победителя в список
-            state.jackpot.lastWinners.unshift({
-                name: winnerName,
-                amount: winAmount,
-                timestamp: Date.now()
-            });
-            
-            // Ограничить список победителей
-            if (state.jackpot.lastWinners.length > jackpotConfig.winnersToShow) {
-                state.jackpot.lastWinners.pop();
-            }
-            
-            if (isWinner) {
-                // Вы выиграли!
-                state.balance += winAmount;
-                showJackpotWin(winAmount);
-                
-                addToHistory('jackpot_win', `ВЫИГРАН ДЖЕКПОТ!`, winAmount);
-            } else {
-                showJackpotResult(winnerName, winAmount);
-            }
-            
-            // Сбросить джекпот
-            state.jackpot.currentAmount = 0;
-            state.jackpot.totalTickets = 0;
-            state.jackpot.tickets = 0;
-            state.jackpot.myTickets = [];
-            state.jackpot.totalPlayers = Math.floor(Math.random() * 500) + 1000;
-            
-            // Установить следующее время розыгрыша
-            state.jackpot.nextDraw = Date.now() + jackpotConfig.drawInterval;
-            
-            // Обновить UI
-            saveState();
-            updateUI();
-            updateJackpotDisplay();
-            updateJackpotPage();
-        }
-
-        function showJackpotWin(amount) {
-            const overlay = document.getElementById('jackpot-result-overlay');
-            const container = document.getElementById('jackpot-result-container');
-            
-            container.innerHTML = `
-                <div style="text-align: center;">
-                    <div style="font-size: 50px; margin-bottom: 20px;">🏆</div>
-                    <div style="font-size: 28px; color: #ffd700; margin-bottom: 20px; font-weight: bold;">
-                        ВЫ ВЫИГРАЛИ ДЖЕКПОТ!
-                    </div>
-                    <div style="font-size: 48px; color: #ffd700; margin: 20px 0; font-weight: bold; text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);">
-                        ${amount.toLocaleString()} ⭐
-                    </div>
-                    <div style="font-size: 18px; color: #bbbbbb; margin-bottom: 30px;">
-                        Поздравляем! Вы стали победителем джекпота!
-                    </div>
-                    <button onclick="closeJackpotResult()" 
-                            style="padding: 15px 30px; background: #ffd700; color: #1a1a2e; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer;">
-                        ЗАБРАТЬ ВЫИГРЫШ
-                    </button>
-                </div>
-            `;
-            
-            overlay.classList.add('active');
-            
-            // Анимация выигрыша
-            const jackpotAmount = document.getElementById('jackpot-amount');
-            if (jackpotAmount) {
-                jackpotAmount.classList.add('jackpot-win-animation');
-                setTimeout(() => {
-                    jackpotAmount.classList.remove('jackpot-win-animation');
-                }, 1500);
-            }
-        }
-
-        function showJackpotResult(winnerName, amount) {
-            const overlay = document.getElementById('jackpot-result-overlay');
-            const container = document.getElementById('jackpot-result-container');
-            
-            const isUser = winnerName === "ВЫ";
-            
-            container.innerHTML = `
-                <div style="text-align: center;">
-                    <div style="font-size: 40px; margin-bottom: 20px;">💰</div>
-                    <div style="font-size: 24px; color: ${isUser ? '#ffd700' : '#00adb5'}; margin-bottom: 20px; font-weight: bold;">
-                        РОЗЫГРЫШ ДЖЕКПОТА
-                    </div>
-                    <div style="font-size: 20px; margin: 20px 0; color: #bbbbbb;">
-                        Победитель:
-                    </div>
-                    <div style="font-size: 28px; color: #ffd700; margin: 10px 0; font-weight: bold;">
-                        ${winnerName}
-                    </div>
-                    <div style="font-size: 20px; margin: 10px 0; color: #bbbbbb;">
-                        Выиграл:
-                    </div>
-                    <div style="font-size: 36px; color: #ffd700; margin: 20px 0; font-weight: bold;">
-                        ${amount.toLocaleString()} ⭐
-                    </div>
-                    ${!isUser ? 
-                        `<div style="font-size: 16px; color: #bbbbbb; margin: 20px 0; padding: 15px; background: rgba(0, 0, 0, 0.3); border-radius: 10px;">
-                            У вас было ${state.jackpot.tickets} билетов из ${state.jackpot.totalTickets}<br>
-                            Шанс на победу: ${((state.jackpot.tickets / state.jackpot.totalTickets) * 100).toFixed(2)}%
-                        </div>` : ''
-                    }
-                    <button onclick="closeJackpotResult()" 
-                            style="padding: 15px 30px; background: #00adb5; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer;">
-                        ПРОДОЛЖИТЬ
-                    </button>
-                </div>
-            `;
-            
-            overlay.classList.add('active');
-        }
-
-        function closeJackpotResult() {
-            document.getElementById('jackpot-result-overlay').classList.remove('active');
-        }
-
         // ===================== ИНВЕНТАРЬ =====================
         function updateInventory() {
             const container = document.getElementById('inventory-container');
@@ -2356,17 +1854,14 @@
             
             // Обновить стоимость инвентаря
             const inventoryValue = state.inventory.reduce((sum, item) => sum + item.totalValue, 0);
-            const inventoryValueElement = document.getElementById('inventory-value');
-            if (inventoryValueElement) {
-                inventoryValueElement.textContent = inventoryValue;
-            }
+            document.getElementById('inventory-value').textContent = inventoryValue;
         }
 
         function sellItem(index) {
             if (index < 0 || index >= state.inventory.length) return;
             
             const item = state.inventory[index];
-            const sellValue = Math.floor(item.value * 0.7);
+            const sellValue = Math.floor(item.value * 0.7); // 70% от стоимости
             
             // Удалить предмет
             state.inventory.splice(index, 1);
@@ -2431,8 +1926,6 @@
                 else if (record.type === 'use') icon = '🎯';
                 else if (record.type === 'deposit') icon = '💎';
                 else if (record.type === 'bonus') icon = '🎁';
-                else if (record.type === 'jackpot_ticket') icon = '🎫';
-                else if (record.type === 'jackpot_win') icon = '🏆';
                 
                 historyHTML += `
                     <div class="history-item">
@@ -2529,13 +2022,9 @@
 
         // ===================== ДРУЗЬЯ И РЕФЕРАЛЫ =====================
         function updateFriends() {
-            const promoCode = document.getElementById('promo-code');
-            const invitedCount = document.getElementById('invited-count');
-            const referralBonuses = document.getElementById('referral-bonuses');
-            
-            if (promoCode) promoCode.textContent = state.promoCode;
-            if (invitedCount) invitedCount.textContent = state.invitedCount;
-            if (referralBonuses) referralBonuses.textContent = state.referralBonuses;
+            document.getElementById('promo-code').textContent = state.promoCode;
+            document.getElementById('invited-count').textContent = state.invitedCount;
+            document.getElementById('referral-bonuses').textContent = state.referralBonuses;
         }
 
         function copyPromoCode() {
@@ -2592,31 +2081,20 @@
 
         // ===================== ПРОФИЛЬ =====================
         function updateProfile() {
-            const profileBalance = document.getElementById('profile-balance');
-            const totalDeposited = document.getElementById('total-deposited');
-            const totalSpent = document.getElementById('total-spent');
-            const casesOpened = document.getElementById('cases-opened');
-            const inventoryValue = document.getElementById('inventory-value');
-            const userId = document.getElementById('user-id');
-            
-            if (profileBalance) profileBalance.textContent = state.balance;
-            if (totalDeposited) totalDeposited.textContent = state.totalDeposited;
-            if (totalSpent) totalSpent.textContent = state.totalSpent;
-            if (casesOpened) casesOpened.textContent = state.casesOpened;
+            document.getElementById('profile-balance').textContent = state.balance;
+            document.getElementById('total-deposited').textContent = state.totalDeposited;
+            document.getElementById('total-spent').textContent = state.totalSpent;
+            document.getElementById('cases-opened').textContent = state.casesOpened;
             
             // Обновить стоимость инвентаря
-            const inventoryValueCalc = state.inventory.reduce((sum, item) => sum + item.totalValue, 0);
-            if (inventoryValue) inventoryValue.textContent = inventoryValueCalc;
+            const inventoryValue = state.inventory.reduce((sum, item) => sum + item.totalValue, 0);
+            document.getElementById('inventory-value').textContent = inventoryValue;
             
             // Обновить ID пользователя
-            if (userId) {
-                if (window.Telegram && Telegram.WebApp) {
-                    const user = Telegram.WebApp.initDataUnsafe.user;
-                    if (user) {
-                        userId.textContent = user.id;
-                    }
-                } else {
-                    userId.textContent = "ТЕСТОВЫЙ РЕЖИМ";
+            if (window.Telegram && Telegram.WebApp) {
+                const user = Telegram.WebApp.initDataUnsafe.user;
+                if (user) {
+                    document.getElementById('user-id').textContent = user.id;
                 }
             }
             
@@ -2638,23 +2116,12 @@
         }
 
         function updateUI() {
-            const balanceElement = document.getElementById('balance');
-            if (balanceElement) {
-                balanceElement.textContent = state.balance;
-            }
+            document.getElementById('balance').textContent = state.balance;
         }
 
         // ===================== ИНИЦИАЛИЗАЦИЯ =====================
         document.addEventListener('DOMContentLoaded', function() {
             loadState();
-            
-            // Инициализация джекпота
-            if (!state.jackpot.nextDraw) {
-                state.jackpot.nextDraw = Date.now() + jackpotConfig.drawInterval;
-            }
-            
-            // Запустить таймер обновления джекпота
-            setInterval(updateJackpotTimer, 1000);
             
             // Инициализация Telegram Web App
             if (window.Telegram && Telegram.WebApp) {
@@ -2664,6 +2131,7 @@
                 const user = Telegram.WebApp.initDataUnsafe.user;
                 if (user) {
                     state.userId = user.id;
+                    console.log('Telegram user loaded:', user);
                 }
                 
                 Telegram.WebApp.setHeaderColor('#0f3460');
@@ -2671,7 +2139,6 @@
             }
             
             updateUI();
-            updateJackpotDisplay();
             
             // Сделать кейсы кликабельными
             document.querySelectorAll('.case-card').forEach(card => {
