@@ -121,107 +121,76 @@
             animation: fadeIn 0.5s;
         }
 
-        /* КЕЙСЫ */
-        .cases-container {
+        /* СТИЛИ ДЛЯ КЕЙСОВ */
+        .case-row {
             display: flex;
             gap: 15px;
-            overflow-x: auto;
-            padding: 10px 0 20px;
-            margin-bottom: 20px;
-            scrollbar-width: thin;
-            scrollbar-color: #00adb5 #0f3460;
+            margin-bottom: 15px;
         }
 
-        .cases-container::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .cases-container::-webkit-scrollbar-track {
-            background: #0f3460;
-            border-radius: 3px;
-        }
-
-        .cases-container::-webkit-scrollbar-thumb {
-            background: #00adb5;
-            border-radius: 3px;
-        }
-
-        .case-item {
-            min-width: 140px;
+        .case-card {
+            flex: 1;
             background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
             border: 2px solid #00adb5;
             border-radius: 15px;
             padding: 15px;
             cursor: pointer;
             transition: all 0.3s;
+            position: relative;
             text-align: center;
-            flex-shrink: 0;
         }
 
-        .case-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 173, 181, 0.3);
+        .case-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 173, 181, 0.2);
         }
 
-        .case-item.selected {
+        .case-card.limited {
             border-color: #ff9800;
             background: linear-gradient(135deg, #0f3460 0%, #2a1a3e 100%);
-            box-shadow: 0 0 20px rgba(255, 152, 0, 0.5);
-        }
-
-        .case-item.limited {
-            border-color: #ff9800;
-            position: relative;
         }
 
         .case-icon {
-            font-size: 50px;
+            font-size: 40px;
             margin-bottom: 10px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
         .case-name {
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 5px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .case-cost {
-            color: #ff9800;
             font-size: 16px;
             font-weight: bold;
-            margin: 10px 0;
+            margin-bottom: 10px;
+            color: white;
         }
 
         .case-progress {
-            margin: 5px 0;
+            margin: 10px 0;
         }
 
         .progress-bar {
-            height: 4px;
+            height: 6px;
             background: rgba(255, 255, 255, 0.1);
-            border-radius: 2px;
+            border-radius: 3px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
             background: linear-gradient(90deg, #00adb5 0%, #ff9800 100%);
-            border-radius: 2px;
+            border-radius: 3px;
         }
 
         .progress-text {
-            font-size: 10px;
+            font-size: 11px;
             color: #bbbbbb;
             text-align: center;
-            margin-top: 3px;
+            margin-top: 5px;
+        }
+
+        .case-cost {
+            color: #ff9800;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
         }
 
         .limited-badge {
@@ -230,403 +199,289 @@
             right: 10px;
             background: #ff9800;
             color: white;
-            font-size: 9px;
-            padding: 2px 6px;
-            border-radius: 8px;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
             font-weight: bold;
         }
 
-        /* Панель управления */
-        .control-panel {
-            background: rgba(15, 52, 96, 0.5);
-            border-radius: 15px;
-            padding: 20px;
-            margin: 20px 0;
+        /* Экран настроек кейса */
+        .case-settings-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1500;
+            animation: fadeIn 0.3s;
         }
 
-        .control-section {
+        .case-settings {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            border: 3px solid #00adb5;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            width: 400px;
+            text-align: center;
+        }
+
+        .case-settings h2 {
+            color: #ff9800;
             margin-bottom: 20px;
         }
 
-        .control-title {
-            font-size: 16px;
+        .selected-case-info {
+            background: rgba(0, 173, 181, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .selected-case-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .selected-case-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .selected-case-cost {
+            color: #ff9800;
+            font-size: 18px;
+        }
+
+        /* Настройки открытия */
+        .settings-section {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .settings-section h3 {
             color: #00adb5;
             margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        /* Ввод количества */
+        .quantity-input {
             display: flex;
             align-items: center;
-            gap: 8px;
-        }
-
-        .quantity-buttons {
-            display: flex;
             gap: 10px;
-            flex-wrap: wrap;
+            margin: 10px 0;
         }
 
-        .control-btn {
+        .quantity-btn {
             background: #0f3460;
-            border: 2px solid #00adb5;
+            border: 1px solid #00adb5;
             color: white;
-            padding: 12px 15px;
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
+            font-size: 18px;
             cursor: pointer;
             transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: #00adb5;
+        }
+
+        .quantity-input input {
             flex: 1;
-            min-width: 60px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #00adb5;
+            background: #0f3460;
+            color: white;
+            font-size: 18px;
             text-align: center;
         }
 
-        .control-btn:hover {
-            background: #00adb5;
-            transform: scale(1.05);
+        .quantity-input input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
-        .control-btn.selected {
-            background: #ff9800;
+        /* Переключение демо-режима */
+        .demo-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 173, 181, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #0f3460;
+            border: 2px solid #00adb5;
+            border-radius: 15px;
+            transition: .4s;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 2px;
+            background-color: white;
+            border-radius: 50%;
+            transition: .4s;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: #ff9800;
             border-color: #ff9800;
         }
 
-        .animation-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+        input:checked + .toggle-slider:before {
+            transform: translateX(28px);
+        }
+
+        .toggle-checkbox {
+            display: none;
+        }
+
+        /* Выбор анимации */
+        .animation-options {
+            display: flex;
+            flex-direction: column;
             gap: 10px;
         }
 
-        .animation-btn {
+        .animation-option {
             background: #0f3460;
             border: 2px solid #00adb5;
-            color: white;
-            padding: 15px;
             border-radius: 10px;
+            padding: 15px;
+            text-align: left;
             cursor: pointer;
             transition: all 0.3s;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
-        .animation-btn:hover {
-            transform: scale(1.05);
+        .animation-option:hover {
+            background: rgba(0, 173, 181, 0.2);
         }
 
-        .animation-btn.selected {
+        .animation-option.selected {
             background: #ff9800;
             border-color: #ff9800;
         }
 
         .animation-icon {
             font-size: 24px;
-            margin-bottom: 5px;
+            width: 40px;
+            text-align: center;
         }
 
-        .demo-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            padding: 15px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .demo-toggle:hover {
-            background: rgba(0, 0, 0, 0.4);
-        }
-
-        .demo-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .demo-icon {
-            font-size: 24px;
-            color: #4CAF50;
-        }
-
-        .demo-text h4 {
-            color: #4CAF50;
-            margin-bottom: 3px;
-        }
-
-        .demo-text p {
-            font-size: 12px;
-            color: #bbbbbb;
-        }
-
-        .toggle-switch {
-            position: relative;
-            width: 50px;
-            height: 26px;
-            background: #666;
-            border-radius: 13px;
-            transition: background 0.3s;
-        }
-
-        .toggle-switch.active {
-            background: #4CAF50;
-        }
-
-        .toggle-slider {
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 20px;
-            height: 20px;
-            background: white;
-            border-radius: 50%;
-            transition: transform 0.3s;
-        }
-
-        .toggle-switch.active .toggle-slider {
-            transform: translateX(24px);
-        }
-
-        /* Информация о стоимости */
-        .cost-info {
+        /* Стоимость в настройках */
+        .total-cost {
             background: rgba(255, 152, 0, 0.1);
             border: 1px solid rgba(255, 152, 0, 0.3);
             border-radius: 10px;
             padding: 15px;
-            margin: 15px 0;
-            text-align: center;
-        }
-
-        .cost-line {
-            display: flex;
-            justify-content: space-between;
-            margin: 5px 0;
-            font-size: 14px;
-        }
-
-        .cost-value {
+            margin: 20px 0;
+            font-size: 18px;
             color: #ff9800;
+        }
+
+        .total-cost span {
             font-weight: bold;
         }
 
-        /* Главная кнопка открытия */
-        .main-open-btn {
-            background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);
+        /* Кнопки действий */
+        .settings-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 15px;
             border: none;
-            color: white;
-            padding: 20px;
-            border-radius: 15px;
-            font-size: 20px;
+            border-radius: 10px;
+            font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            width: 100%;
-            transition: all 0.3s;
-            margin: 20px 0;
+            transition: transform 0.2s;
         }
 
-        .main-open-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 10px 20px rgba(255, 152, 0, 0.3);
+        .action-btn:hover {
+            transform: scale(1.05);
         }
 
-        .main-open-btn:disabled {
-            background: #666;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
+        .open-btn {
+            background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);
+            color: white;
         }
 
-        .main-open-btn.demo-mode {
-            background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%);
+        .back-btn {
+            background: #0f3460;
+            border: 2px solid #00adb5;
+            color: white;
         }
 
-        /* АНИМАЦИЯ ПРОКРУТКИ КЕЙСА */
-        .case-opening-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.95);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-        }
-
-        .case-opening-container {
-            width: 90%;
-            max-width: 600px;
-            text-align: center;
-        }
-
-        .case-wheel {
-            position: relative;
-            width: 100%;
-            height: 200px;
-            overflow: hidden;
-            border: 3px solid #00adb5;
-            border-radius: 15px;
-            background: rgba(15, 52, 96, 0.3);
-            margin: 20px 0;
-        }
-
-        .case-wheel-track {
-            display: flex;
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 100%;
-            transition: transform 3s cubic-bezier(0.1, 0.7, 0.1, 1);
-        }
-
-        .wheel-item {
-            min-width: 120px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-            border-right: 1px solid rgba(0, 173, 181, 0.3);
-            background: rgba(0, 173, 181, 0.1);
-        }
-
-        .wheel-item:nth-child(odd) {
-            background: rgba(15, 52, 96, 0.5);
-        }
-
-        .wheel-icon {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
-
-        .wheel-name {
-            font-size: 12px;
-            margin-bottom: 5px;
-            height: 30px;
-            overflow: hidden;
-        }
-
-        .wheel-value {
-            color: #ff9800;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .selected-item {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 150px;
-            height: 180px;
-            border: 4px solid #ff9800;
-            border-radius: 10px;
-            pointer-events: none;
-            z-index: 10;
-            box-shadow: 0 0 30px rgba(255, 152, 0, 0.7);
-            animation: pulse 2s infinite;
-        }
-
-        .opening-title {
-            font-size: 24px;
-            color: #ff9800;
-            margin-bottom: 10px;
-            animation: glow 1.5s infinite alternate;
-        }
-
-        @keyframes glow {
-            from { text-shadow: 0 0 10px rgba(255, 152, 0, 0.5); }
-            to { text-shadow: 0 0 20px rgba(255, 152, 0, 0.8); }
-        }
-
-        .opening-progress {
-            height: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 2px;
-            margin: 20px 0;
-            overflow: hidden;
-        }
-
-        .opening-progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #00adb5 0%, #ff9800 100%);
-            border-radius: 2px;
-            width: 0%;
-            transition: width 0.1s;
-        }
-
-        /* Результаты */
-        .results-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.95);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-        }
-
-        .results-container {
-            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
-            border: 3px solid #00adb5;
-            border-radius: 20px;
-            padding: 30px;
-            max-width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            text-align: center;
-            width: 500px;
-        }
-
-        .result-title {
-            font-size: 28px;
-            color: #ff9800;
-            margin-bottom: 20px;
-            animation: glow 1.5s infinite alternate;
-        }
-
-        .rewards-grid {
+        /* Бесплатные кейсы */
+        .free-cases-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            grid-template-columns: 1fr;
             gap: 15px;
             margin: 20px 0;
         }
 
-        .reward-item {
-            background: rgba(0, 173, 181, 0.1);
-            border: 1px solid #00adb5;
-            border-radius: 10px;
-            padding: 15px;
-            animation: fadeIn 0.5s;
+        .free-case-card {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            border: 2px solid #4CAF50;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
         }
 
-        .reward-item.best {
-            border-color: #ff9800;
-            background: rgba(255, 152, 0, 0.1);
-            transform: scale(1.1);
+        .free-case-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
         }
 
-        .reward-icon {
-            font-size: 40px;
-            margin-bottom: 10px;
-            animation: bounce 0.5s;
+        .free-case-card.disabled {
+            background: linear-gradient(135deg, #666 0%, #444 100%);
+            border-color: #666;
+            cursor: not-allowed;
+            opacity: 0.6;
         }
 
-        .reward-name {
-            font-size: 12px;
-            margin-bottom: 5px;
-        }
-
-        .reward-value {
-            color: #ff9800;
-            font-size: 16px;
-            font-weight: bold;
-        }
-
-        .total-info {
-            background: rgba(0, 173, 181, 0.2);
-            border-radius: 10px;
-            padding: 15px;
-            margin: 20px 0;
+        .free-case-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
         }
 
         /* Пополнение баланса */
@@ -659,14 +514,52 @@
             margin-bottom: 5px;
         }
 
-        .deposit-price {
-            font-size: 14px;
-            color: #bbbbbb;
+        /* Результаты */
+        .result-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s;
         }
 
-        .deposit-price.real {
-            color: #4CAF50;
-            font-weight: bold;
+        .result-container {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            border: 3px solid #00adb5;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            z-index: 3000;
+            animation: slideIn 0.3s;
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        .notification.info {
+            background: #2196F3;
         }
 
         /* Профиль */
@@ -706,73 +599,18 @@
             cursor: pointer;
         }
 
-        .copy-btn {
-            background: #4CAF50;
-            border: none;
-            color: white;
-            padding: 12px;
-            border-radius: 10px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 10px;
-        }
-
         /* Конкурсы */
-        .leaderboard-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px;
-            margin: 8px 0;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 8px;
-        }
-
-        .leaderboard-rank {
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            font-weight: bold;
-        }
-
-        .rank-1 { background: gold; color: black; }
-        .rank-2 { background: silver; color: black; }
-        .rank-3 { background: #cd7f32; color: black; }
-
-        .leaderboard-name {
-            flex: 1;
-            margin-left: 15px;
-            font-weight: bold;
-        }
-
-        .leaderboard-score {
-            color: #ff9800;
-            font-weight: bold;
+        .contests-section {
+            background: rgba(15, 52, 96, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
         }
 
         /* Анимации */
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-            50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.8; }
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-            40% {transform: translateY(-20px);}
-            60% {transform: translateY(-10px);}
-        }
-
-        @keyframes wheelSpin {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(calc(-100% + 120px)); }
         }
 
         @keyframes slideIn {
@@ -784,6 +622,12 @@
                 transform: translateX(0);
                 opacity: 1;
             }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
         }
 
         /* Адаптивность */
@@ -798,71 +642,9 @@
                 grid-template-columns: repeat(3, 1fr);
             }
             
-            .cases-container {
-                flex-wrap: wrap;
-                overflow-x: visible;
+            .free-cases-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
-            
-            .case-item {
-                min-width: calc(50% - 10px);
-            }
-        }
-
-        /* Уведомления */
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #4CAF50;
-            color: white;
-            padding: 15px;
-            border-radius: 10px;
-            display: none;
-            z-index: 3000;
-            animation: slideIn 0.3s;
-            max-width: 300px;
-        }
-
-        .notification.error {
-            background: #f44336;
-        }
-
-        .notification.info {
-            background: #2196F3;
-        }
-
-        /* Загрузчик */
-        .loader {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.8);
-            justify-content: center;
-            align-items: center;
-            z-index: 4000;
-        }
-
-        .loader-content {
-            text-align: center;
-            color: white;
-        }
-
-        .loader-spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid #00adb5;
-            border-top: 5px solid #ff9800;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 20px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
@@ -872,14 +654,14 @@
         <div class="header">
             <div class="balance-container">
                 <div class="balance">
-                    <span id="balance">1000</span> ⭐
+                    <span id="balance">0</span> ⭐
                 </div>
                 <button class="deposit-btn" onclick="showSection('deposit')">
                     💰 Пополнить
                 </button>
             </div>
             <div style="text-align: center; font-size: 14px; color: #bbbbbb;">
-                Баланс сохраняется автоматически
+                Telegram Stars • Реальная валюта
             </div>
         </div>
 
@@ -889,104 +671,76 @@
             <div id="cases-section" class="section active">
                 <h2 style="text-align: center; margin-bottom: 20px; color: #00adb5;">🎁 ВЫБЕРИТЕ КЕЙС</h2>
                 
-                <!-- Горизонтальная прокрутка кейсов -->
-                <div class="cases-container" id="cases-container">
-                    <!-- Кейсы будут добавлены через JS -->
+                <!-- Обычные кейсы -->
+                <div class="case-row">
+                    <div class="case-card" onclick="selectCase('secret-graveyard')">
+                        <div class="case-icon">⚰️</div>
+                        <div class="case-name">Кладбище Секретов</div>
+                        <div class="case-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 16.1%"></div>
+                            </div>
+                            <div class="progress-text">483/3000</div>
+                        </div>
+                        <div class="case-cost">1150 ⭐</div>
+                    </div>
+                    
+                    <div class="case-card" onclick="selectCase('gifts-battle')">
+                        <div class="case-icon">🎁</div>
+                        <div class="case-name">Gifts Battle</div>
+                        <div class="case-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 36.43%"></div>
+                            </div>
+                            <div class="progress-text">3643/10000</div>
+                        </div>
+                        <div class="case-cost">Бесплатно</div>
+                    </div>
                 </div>
-
-                <!-- Панель управления -->
-                <div class="control-panel">
-                    <!-- Демо режим -->
-                    <div class="control-section">
-                        <div class="demo-toggle" onclick="toggleDemoMode()">
-                            <div class="demo-info">
-                                <div class="demo-icon">🎮</div>
-                                <div class="demo-text">
-                                    <h4>ДЕМО РЕЖИМ</h4>
-                                    <p>Открывайте кейсы бесплатно, без списания баланса</p>
-                                </div>
+                
+                <!-- Лимитированные кейсы -->
+                <div class="case-row">
+                    <div class="case-card limited" onclick="selectCase('durov-mining')">
+                        <div class="case-icon">⛏️</div>
+                        <div class="case-name">Durov Mining</div>
+                        <div class="case-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 33.7%"></div>
                             </div>
-                            <div class="toggle-switch" id="demo-toggle">
-                                <div class="toggle-slider"></div>
+                            <div class="progress-text">337/1000</div>
+                        </div>
+                        <div class="case-cost">300 ⭐</div>
+                        <div class="limited-badge">ЛИМИТИРОВАННЫЙ</div>
+                    </div>
+                    
+                    <div class="case-card limited" onclick="selectCase('champion')">
+                        <div class="case-icon">🏆</div>
+                        <div class="case-name">Чемпион</div>
+                        <div class="case-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 48.3%"></div>
                             </div>
+                            <div class="progress-text">483/1000</div>
                         </div>
-                    </div>
-
-                    <!-- Количество кейсов -->
-                    <div class="control-section">
-                        <div class="control-title">🔢 СКОЛЬКО КЕЙСОВ ОТКРЫТЬ?</div>
-                        <div class="quantity-buttons" id="quantity-buttons">
-                            <button class="control-btn" onclick="selectQuantity(1)">1</button>
-                            <button class="control-btn" onclick="selectQuantity(3)">3</button>
-                            <button class="control-btn" onclick="selectQuantity(5)">5</button>
-                            <button class="control-btn" onclick="selectQuantity(10)">10</button>
-                            <button class="control-btn" onclick="selectQuantity(20)">20</button>
-                        </div>
-                    </div>
-
-                    <!-- Анимация -->
-                    <div class="control-section">
-                        <div class="control-title">🎬 ВЫБОР АНИМАЦИИ</div>
-                        <div class="animation-buttons" id="animation-buttons">
-                            <button class="animation-btn" onclick="selectAnimation('instant')">
-                                <div class="animation-icon">⚡</div>
-                                <div>МГНОВЕННО</div>
-                                <div style="font-size: 11px; color: #bbbbbb;">Без анимации</div>
-                            </button>
-                            <button class="animation-btn" onclick="selectAnimation('simple')">
-                                <div class="animation-icon">🎬</div>
-                                <div>ПРОСТАЯ</div>
-                                <div style="font-size: 11px; color: #bbbbbb;">Короткая</div>
-                            </button>
-                            <button class="animation-btn" onclick="selectAnimation('epic')">
-                                <div class="animation-icon">✨</div>
-                                <div>ЭПИЧЕСКАЯ</div>
-                                <div style="font-size: 11px; color: #bbbbbb;">Полная анимация</div>
-                            </button>
-                            <button class="animation-btn" onclick="selectAnimation('wheel')">
-                                <div class="animation-icon">🎡</div>
-                                <div>КОЛЕСО ФОРТУНЫ</div>
-                                <div style="font-size: 11px; color: #bbbbbb;">Прокрутка кейса</div>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Информация о стоимости -->
-                    <div class="cost-info" id="cost-info" style="display: none;">
-                        <div class="cost-line">
-                            <span>Стоимость 1 кейса:</span>
-                            <span class="cost-value" id="cost-per-case">0 ⭐</span>
-                        </div>
-                        <div class="cost-line">
-                            <span>Количество:</span>
-                            <span class="cost-value" id="selected-quantity">1</span>
-                        </div>
-                        <div class="cost-line">
-                            <span>Общая стоимость:</span>
-                            <span class="cost-value" id="total-cost">0 ⭐</span>
-                        </div>
-                        <div class="cost-line" id="balance-line">
-                            <span>Ваш баланс:</span>
-                            <span class="cost-value" id="current-balance">1000 ⭐</span>
-                        </div>
-                        <div class="cost-line" id="missing-line" style="color: #f44336; display: none;">
-                            <span>Не хватает:</span>
-                            <span class="cost-value" id="missing-amount">0 ⭐</span>
-                        </div>
+                        <div class="case-cost">500 ⭐</div>
+                        <div class="limited-badge">ЛИМИТИРОВАННЫЙ</div>
                     </div>
                 </div>
 
-                <!-- Главная кнопка -->
-                <button class="main-open-btn" id="main-open-btn" onclick="openSelectedCase()">
-                    ВЫБЕРИТЕ КЕЙС
-                </button>
-
-                <!-- Ссылка на бесплатные кейсы -->
-                <div style="text-align: center; margin-top: 20px;">
-                    <button onclick="showFreeCases()" style="background: none; border: none; color: #00adb5; cursor: pointer; font-size: 14px;">
-                        🎁 Бесплатные кейсы
+                <!-- Демо режим -->
+                <div style="background: rgba(15, 52, 96, 0.5); border-radius: 15px; padding: 20px; margin: 20px 0; text-align: center;">
+                    <button onclick="openDemoCase()" style="background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%); border: none; color: white; padding: 12px; border-radius: 10px; font-size: 14px; cursor: pointer; width: 100%; transition: transform 0.2s;">
+                        🎮 ДЕМО РЕЖИМ (БЕСПЛАТНО)
                     </button>
+                    <div style="font-size: 12px; color: #bbbbbb; margin-top: 10px;">
+                        Попробуйте кейсы бесплатно без траты Telegram Stars
+                    </div>
                 </div>
+            </div>
+
+            <!-- Экран настроек кейса -->
+            <div id="case-settings-section" class="section">
+                <!-- Контент будет генерироваться динамически -->
             </div>
 
             <!-- Раздел Профиль -->
@@ -999,7 +753,7 @@
                         <span id="user-id">-</span>
                     </div>
                     <div class="stat-item">
-                        <span>Баланс:</span>
+                        <span>Баланс Telegram Stars:</span>
                         <span id="profile-balance">0</span> ⭐
                     </div>
                     <div class="stat-item">
@@ -1026,44 +780,41 @@
 
             <!-- Раздел Пополнение -->
             <div id="deposit-section" class="section">
-                <h2 style="text-align: center; margin-bottom: 20px; color: #00adb5;">💰 ПОПОЛНЕНИЕ БАЛАНСА</h2>
+                <h2 style="text-align: center; margin-bottom: 20px; color: #00adb5;">💰 ПОПОЛНЕНИЕ BALANCE</h2>
+                
+                <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: rgba(0, 173, 181, 0.1); border-radius: 10px;">
+                    <div style="font-size: 16px; margin-bottom: 10px;">⚡ Пополнение Telegram Stars</div>
+                    <div style="font-size: 14px; color: #bbbbbb;">Звезды конвертируются в игровую валюту 1:1</div>
+                </div>
                 
                 <div class="deposit-grid">
-                    <div class="deposit-option" onclick="deposit(100)">
+                    <div class="deposit-option" onclick="depositStars(100)">
                         <div class="deposit-amount">100 ⭐</div>
-                        <div class="deposit-price real">10 ₽</div>
+                        <div style="font-size: 14px; color: #bbbbbb;">Telegram Stars</div>
                     </div>
-                    <div class="deposit-option" onclick="deposit(500)">
+                    <div class="deposit-option" onclick="depositStars(500)">
                         <div class="deposit-amount">500 ⭐</div>
-                        <div class="deposit-price real">50 ₽</div>
+                        <div style="font-size: 14px; color: #bbbbbb;">Telegram Stars</div>
                     </div>
-                    <div class="deposit-option" onclick="deposit(1000)">
+                    <div class="deposit-option" onclick="depositStars(1000)">
                         <div class="deposit-amount">1000 ⭐</div>
-                        <div class="deposit-price real">100 ₽</div>
+                        <div style="font-size: 14px; color: #bbbbbb;">Telegram Stars</div>
                     </div>
-                    <div class="deposit-option" onclick="deposit(5000)">
+                    <div class="deposit-option" onclick="depositStars(5000)">
                         <div class="deposit-amount">5000 ⭐</div>
-                        <div class="deposit-price real">500 ₽</div>
-                    </div>
-                    <div class="deposit-option" onclick="deposit(10000)">
-                        <div class="deposit-amount">10000 ⭐</div>
-                        <div class="deposit-price real">1000 ₽</div>
-                    </div>
-                    <div class="deposit-option" onclick="deposit(50000)">
-                        <div class="deposit-amount">50000 ⭐</div>
-                        <div class="deposit-price real">5000 ₽</div>
+                        <div style="font-size: 14px; color: #bbbbbb;">Telegram Stars</div>
                     </div>
                 </div>
 
                 <div style="text-align: center; margin: 30px 0;">
                     <div style="font-size: 14px; color: #bbbbbb; margin-bottom: 10px;">
-                        ИЛИ ВВЕДИТЕ СУММУ
+                        ИЛИ ВВЕДИТЕ СВОЮ СУММУ
                     </div>
-                    <input type="number" id="custom-amount" placeholder="Сумма в звездах" 
+                    <input type="number" id="custom-amount" placeholder="Количество Telegram Stars" 
                            style="width: 100%; padding: 15px; border-radius: 10px; border: 2px solid #00adb5; background: #0f3460; color: white; font-size: 16px;">
-                    <button onclick="depositCustom()" 
+                    <button onclick="depositCustomStars()" 
                             style="width: 100%; padding: 15px; margin-top: 10px; background: #00adb5; color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer;">
-                        ПОПОЛНИТЬ
+                        ПОПОЛНИТЬ ЧЕРЕЗ TELEGRAM
                     </button>
                 </div>
             </div>
@@ -1073,9 +824,9 @@
                 <h2 style="text-align: center; margin-bottom: 20px; color: #00adb5;">👥 ДРУЗЬЯ</h2>
                 
                 <div class="referral-card">
-                    <h3>🎁 Приглашай друзей - Получай Награды!</h3>
+                    <h3>🎁 Приглашай друзей - Получай Telegram Stars!</h3>
                     <p style="margin: 10px 0; color: #bbbbbb;">
-                        Получайте 5% с пополнений приглашенных друзей
+                        Получайте 5% от пополнений приглашенных друзей
                     </p>
                     
                     <div style="text-align: center; margin: 20px 0;">
@@ -1085,6 +836,848 @@
                         <div class="promo-code" id="promo-code" onclick="copyPromoCode()">
                             GIFT1234
                         </div>
-                        <button class="copy-btn" onclick="copyPromoCode()">
+                        <button onclick="copyPromoCode()" 
+                                style="width: 100%; padding: 12px; background: #4CAF50; color: white; border: none; border-radius: 10px; cursor: pointer;">
                             📋 СКОПИРОВАТЬ ПРОМОКОД
-                        </button
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <div class="stat-item">
+                            <span>Приглашено друзей:</span>
+                            <span id="invited-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Заработано бонусов:</span>
+                            <span id="referral-bonuses">0</span> ⭐
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Раздел Конкурсы -->
+            <div id="contests-section" class="section">
+                <h2 style="text-align: center; margin-bottom: 20px; color: #00adb5;">🎰 КОНКУРСЫ</h2>
+                
+                <div class="contests-section">
+                    <h3>🏆 ТОП ИГРОКОВ НЕДЕЛИ</h3>
+                    <div id="leaderboard" style="margin: 15px 0;"></div>
+                </div>
+
+                <div class="contests-section">
+                    <h3>🎁 ЕЖЕДНЕВНЫЙ БОНУС</h3>
+                    <p style="margin: 10px 0; color: #bbbbbb;">
+                        Заходите каждый день и получайте бонусные звезды!
+                    </p>
+                    <button onclick="claimDailyBonus()" 
+                            style="width: 100%; padding: 15px; margin-top: 10px; background: #ff9800; color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer;">
+                        🎁 ПОЛУЧИТЬ БОНУС
+                    </button>
+                </div>
+            </div>
+
+            <!-- Раздел Апгрейд -->
+            <div id="upgrade-section" class="section">
+                <h2 style="text-align: center; margin-bottom: 20px; color: #00adb5;">⚡ АПГРЕЙД</h2>
+                <div class="contests-section">
+                    <p style="text-align: center; color: #bbbbbb; padding: 40px 0;">
+                        Раздел в разработке
+                    </p>
+                </div>
+            </div>
+
+            <!-- Раздел Бесплатные кейсы -->
+            <div id="free-cases-section" class="section">
+                <h2 style="text-align: center; margin-bottom: 20px; color: #00adb5;">🎁 БЕСПЛАТНЫЕ КЕЙСЫ</h2>
+                
+                <div class="free-cases-grid">
+                    <div class="free-case-card" onclick="openFreeCase('daily')">
+                        <div class="free-case-icon">📅</div>
+                        <div class="free-case-name">Ежедневный подарок</div>
+                        <button style="margin-top: 10px; padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 10px; cursor: pointer;">
+                            ОТКРЫТЬ БЕСПЛАТНО
+                        </button>
+                    </div>
+                    
+                    <div class="free-case-card" onclick="openFreeCase('promo')">
+                        <div class="free-case-icon">🎫</div>
+                        <div class="free-case-name">За промокод друга</div>
+                        <button style="margin-top: 10px; padding: 10px 20px; background: #00adb5; color: white; border: none; border-radius: 10px; cursor: pointer;">
+                            👥 АКТИВИРОВАТЬ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Нижнее меню (обновлённое) -->
+        <div class="bottom-nav">
+            <button class="nav-btn active" onclick="showSection('cases')">
+                <i>🎁</i>
+                Кейсы
+            </button>
+            <button class="nav-btn" onclick="showSection('contests')">
+                <i>🎰</i>
+                Конкурсы
+            </button>
+            <button class="nav-btn" onclick="showSection('upgrade')">
+                <i>⚡</i>
+                Апгрейд
+            </button>
+            <button class="nav-btn" onclick="showSection('deposit')">
+                <i>💰</i>
+                Пополнить
+            </button>
+            <button class="nav-btn" onclick="showSection('friends')">
+                <i>👥</i>
+                Друзья
+            </button>
+        </div>
+    </div>
+
+    <!-- Окно результатов -->
+    <div class="result-overlay" id="result-overlay">
+        <div class="result-container" id="result-container"></div>
+    </div>
+
+    <!-- Уведомление -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // ===================== КОНФИГУРАЦИЯ КЕЙСОВ =====================
+        const casesConfig = {
+            'secret-graveyard': {
+                name: "Кладбище Секретов",
+                cost: 1150,
+                color: "#00adb5",
+                icon: "⚰️",
+                rewards: [
+                    { name: "👻 Призрак", chance: 0.4, value: 500 },
+                    { name: "⚰️ Гроб", chance: 0.3, value: 800 },
+                    { name: "🔑 Ключ от склепа", chance: 0.2, value: 1200 },
+                    { name: "💀 Череп судьбы", chance: 0.1, value: 2500 }
+                ]
+            },
+            'gifts-battle': {
+                name: "Gifts Battle",
+                cost: 0,
+                color: "#ff9800",
+                icon: "🎁",
+                rewards: [
+                    { name: "🎁 Обычный подарок", chance: 0.5, value: 100 },
+                    { name: "🎁 Редкий подарок", chance: 0.3, value: 250 },
+                    { name: "🎁 Эпический подарок", chance: 0.15, value: 500 },
+                    { name: "🎁 Легендарный подарок", chance: 0.05, value: 1000 }
+                ]
+            },
+            'durov-mining': {
+                name: "Durov Mining",
+                cost: 300,
+                color: "#4CAF50",
+                icon: "⛏️",
+                type: "limited",
+                rewards: [
+                    { name: "⛏️ Медная кирка", chance: 0.5, value: 150 },
+                    { name: "⛏️ Железная кирка", chance: 0.3, value: 300 },
+                    { name: "⛏️ Золотая кирка", chance: 0.15, value: 600 },
+                    { name: "💎 Алмаз Durov", chance: 0.05, value: 1500 }
+                ]
+            },
+            'champion': {
+                name: "Чемпион",
+                cost: 500,
+                color: "#9c27b0",
+                icon: "🏆",
+                type: "limited",
+                rewards: [
+                    { name: "🥉 Бронзовая медаль", chance: 0.5, value: 250 },
+                    { name: "🥈 Серебряная медаль", chance: 0.3, value: 500 },
+                    { name: "🥇 Золотая медаль", chance: 0.15, value: 1000 },
+                    { name: "👑 Корона чемпиона", chance: 0.05, value: 2500 }
+                ]
+            }
+        };
+
+        // ===================== СОСТОЯНИЕ =====================
+        let state = {
+            balance: 0,
+            totalDeposited: 0,
+            totalSpent: 0,
+            casesOpened: 0,
+            selectedCase: null,
+            selectedQuantity: 1,
+            selectedAnimation: "normal",
+            demoMode: false,
+            inventory: [],
+            invitedCount: 0,
+            referralBonuses: 0,
+            promoCode: "GIFT" + Math.floor(1000 + Math.random() * 9000),
+            lastDailyBonus: null,
+            userId: null
+        };
+
+        // ===================== ОСНОВНЫЕ ФУНКЦИИ =====================
+        function showNotification(message, type = "success") {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const sectionElement = document.getElementById(`${sectionId}-section`);
+            if (sectionElement) {
+                sectionElement.classList.add('active');
+                
+                const navBtn = document.querySelector(`.nav-btn[onclick="showSection('${sectionId}')"]`);
+                if (navBtn) {
+                    navBtn.classList.add('active');
+                }
+            }
+            
+            if (sectionId === 'profile') {
+                updateProfile();
+            } else if (sectionId === 'friends') {
+                updateFriends();
+            } else if (sectionId === 'contests') {
+                updateContests();
+            } else if (sectionId === 'cases') {
+                updateCaseSelection();
+            }
+        }
+
+        // ===================== ВЫБОР КЕЙСА =====================
+        function selectCase(caseId) {
+            state.selectedCase = caseId;
+            showCaseSettings();
+        }
+
+        function showCaseSettings() {
+            const caseData = casesConfig[state.selectedCase];
+            if (!caseData) return;
+
+            const container = document.getElementById('case-settings-section');
+            
+            container.innerHTML = `
+                <h2 style="text-align: center; margin-bottom: 20px; color: #00adb5;">⚙️ НАСТРОЙКИ ОТКРЫТИЯ</h2>
+                
+                <div class="selected-case-info">
+                    <div class="selected-case-icon">${caseData.icon}</div>
+                    <div class="selected-case-name">${caseData.name}</div>
+                    <div class="selected-case-cost">${caseData.cost > 0 ? caseData.cost + ' ⭐' : 'БЕСПЛАТНО'}</div>
+                </div>
+
+                <!-- Демо-режим -->
+                <div class="settings-section">
+                    <h3>🎮 ДЕМО-РЕЖИМ</h3>
+                    <div class="demo-toggle" onclick="toggleDemoMode()">
+                        <span>Открывать в демо-режиме</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="toggle-checkbox" id="demo-toggle" ${state.demoMode ? 'checked' : ''}>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Количество кейсов -->
+                <div class="settings-section">
+                    <h3>📦 КОЛИЧЕСТВО КЕЙСОВ</h3>
+                    <div class="quantity-input">
+                        <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                        <input type="number" id="quantity-input" value="${state.selectedQuantity}" min="1" max="5" onchange="validateQuantity()">
+                        <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                    </div>
+                    <div style="font-size: 12px; color: #bbbbbb; text-align: center; margin-top: 5px;">
+                        Максимум 5 кейсов за один раз
+                    </div>
+                </div>
+
+                <!-- Тип анимации -->
+                <div class="settings-section">
+                    <h3>🎬 ТИП АНИМАЦИИ</h3>
+                    <div class="animation-options">
+                        <div class="animation-option ${state.selectedAnimation === 'normal' ? 'selected' : ''}" onclick="selectAnimationType('normal')">
+                            <div class="animation-icon">🎬</div>
+                            <div>
+                                <div style="font-weight: bold;">Прокрут обычный</div>
+                                <div style="font-size: 12px; color: #bbbbbb;">С полной анимацией открытия</div>
+                            </div>
+                        </div>
+                        <div class="animation-option ${state.selectedAnimation === 'fast' ? 'selected' : ''}" onclick="selectAnimationType('fast')">
+                            <div class="animation-icon">⚡</div>
+                            <div>
+                                <div style="font-weight: bold;">Быстрый прокрут</div>
+                                <div style="font-size: 12px; color: #bbbbbb;">Мгновенное открытие</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Общая стоимость -->
+                <div class="total-cost">
+                    Общая стоимость: <span id="total-cost">${caseData.cost * state.selectedQuantity}</span> ⭐
+                </div>
+
+                <!-- Кнопки действий -->
+                <div class="settings-actions">
+                    <button class="action-btn back-btn" onclick="showSection('cases')">
+                        ← НАЗАД
+                    </button>
+                    <button class="action-btn open-btn" onclick="openSelectedCase()" id="open-case-btn">
+                        ОТКРЫТЬ
+                    </button>
+                </div>
+            `;
+
+            showSection('case-settings');
+            updateOpenButtonState();
+        }
+
+        function toggleDemoMode() {
+            state.demoMode = !state.demoMode;
+            const checkbox = document.getElementById('demo-toggle');
+            if (checkbox) {
+                checkbox.checked = state.demoMode;
+            }
+            updateOpenButtonState();
+        }
+
+        function changeQuantity(delta) {
+            let newQuantity = state.selectedQuantity + delta;
+            if (newQuantity < 1) newQuantity = 1;
+            if (newQuantity > 5) newQuantity = 5;
+            
+            state.selectedQuantity = newQuantity;
+            
+            const input = document.getElementById('quantity-input');
+            if (input) {
+                input.value = newQuantity;
+            }
+            
+            updateTotalCost();
+            updateOpenButtonState();
+        }
+
+        function validateQuantity() {
+            const input = document.getElementById('quantity-input');
+            let value = parseInt(input.value);
+            
+            if (isNaN(value) || value < 1) value = 1;
+            if (value > 5) value = 5;
+            
+            state.selectedQuantity = value;
+            input.value = value;
+            
+            updateTotalCost();
+            updateOpenButtonState();
+        }
+
+        function selectAnimationType(type) {
+            state.selectedAnimation = type;
+            
+            document.querySelectorAll('.animation-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+        }
+
+        function updateTotalCost() {
+            const caseData = casesConfig[state.selectedCase];
+            if (!caseData) return;
+            
+            const totalCost = caseData.cost * state.selectedQuantity;
+            const element = document.getElementById('total-cost');
+            if (element) {
+                element.textContent = totalCost;
+            }
+        }
+
+        function updateOpenButtonState() {
+            const caseData = casesConfig[state.selectedCase];
+            if (!caseData) return;
+            
+            const button = document.getElementById('open-case-btn');
+            if (!button) return;
+            
+            const totalCost = caseData.cost * state.selectedQuantity;
+            
+            if (state.demoMode) {
+                button.textContent = "ОТКРЫТЬ В ДЕМО-РЕЖИМЕ";
+                button.disabled = false;
+                button.style.opacity = "1";
+            } else if (caseData.cost === 0) {
+                button.textContent = `ОТКРЫТЬ ${state.selectedQuantity} КЕЙС`;
+                button.disabled = false;
+                button.style.opacity = "1";
+            } else if (state.balance < totalCost) {
+                button.textContent = `НЕ ХВАТАЕТ ${totalCost - state.balance} ⭐`;
+                button.disabled = true;
+                button.style.opacity = "0.7";
+            } else {
+                button.textContent = `ОТКРЫТЬ ${state.selectedQuantity} КЕЙС`;
+                button.disabled = false;
+                button.style.opacity = "1";
+            }
+        }
+
+        function updateCaseSelection() {
+            document.querySelectorAll('.case-card').forEach(card => {
+                card.style.border = '2px solid #00adb5';
+                card.style.boxShadow = 'none';
+            });
+        }
+
+        // ===================== ОТКРЫТИЕ КЕЙСОВ =====================
+        function openSelectedCase() {
+            if (!state.selectedCase) return;
+            
+            const caseData = casesConfig[state.selectedCase];
+            const totalCost = caseData.cost * state.selectedQuantity;
+            
+            if (state.demoMode) {
+                openDemoCase();
+                return;
+            }
+            
+            if (caseData.cost > 0 && state.balance < totalCost) {
+                showNotification("Недостаточно Telegram Stars!", "error");
+                return;
+            }
+            
+            processCaseOpening(caseData, totalCost);
+        }
+
+        function processCaseOpening(caseData, totalCost) {
+            // Списание баланса
+            if (totalCost > 0) {
+                state.balance -= totalCost;
+                state.totalSpent += totalCost;
+            }
+            
+            state.casesOpened += state.selectedQuantity;
+            
+            // Генерация наград
+            const rewards = [];
+            for (let i = 0; i < state.selectedQuantity; i++) {
+                const reward = generateReward(caseData.rewards);
+                rewards.push(reward);
+                
+                const existingItem = state.inventory.find(item => item.name === reward.name);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                    existingItem.totalValue += reward.value;
+                } else {
+                    state.inventory.push({
+                        name: reward.name,
+                        value: reward.value,
+                        quantity: 1,
+                        totalValue: reward.value,
+                        caseType: state.selectedCase
+                    });
+                }
+            }
+            
+            saveState();
+            showResults(rewards, totalCost, caseData.name);
+            updateUI();
+        }
+
+        function generateReward(rewards) {
+            const rand = Math.random();
+            let cumulative = 0;
+            
+            for (const reward of rewards) {
+                cumulative += reward.chance;
+                if (rand <= cumulative) {
+                    return reward;
+                }
+            }
+            
+            return rewards[rewards.length - 1];
+        }
+
+        function showResults(rewards, totalCost, caseName) {
+            const overlay = document.getElementById('result-overlay');
+            const container = document.getElementById('result-container');
+            
+            const totalValue = rewards.reduce((sum, reward) => sum + reward.value, 0);
+            const profit = totalValue - totalCost;
+            
+            let rewardsHTML = '';
+            rewards.forEach((reward, index) => {
+                rewardsHTML += `
+                    <div style="background: rgba(0, 173, 181, 0.1); border-radius: 10px; padding: 15px; margin: 10px 0; text-align: center;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">${reward.name.split(' ')[0]}</div>
+                        <div style="font-size: 16px; margin-bottom: 5px;">${reward.name}</div>
+                        <div style="color: #ff9800; font-size: 18px; font-weight: bold;">${reward.value} ⭐</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = `
+                <div style="font-size: 24px; color: #ff9800; margin-bottom: 20px; font-weight: bold;">
+                    ${profit >= 0 ? '🎉 ВЫ ВЫИГРАЛИ!' : '🎯 РЕЗУЛЬТАТЫ'}
+                </div>
+                <div style="margin: 20px 0; font-size: 18px;">
+                    <div>Открыто: <strong>${state.selectedQuantity}</strong> ${caseName}</div>
+                    ${totalCost > 0 ? `<div>Потрачено: <strong>${totalCost}</strong> ⭐</div>` : ''}
+                    <div>Получено: <strong>${totalValue}</strong> ⭐</div>
+                    ${totalCost > 0 ? 
+                        `<div style="margin-top: 10px; color: ${profit >= 0 ? '#4CAF50' : '#f44336'}; font-weight: bold;">
+                            ${profit >= 0 ? 'Прибыль: +' : 'Убыток: '}${Math.abs(profit)} ⭐
+                        </div>` : 
+                        '<div style="color: #4CAF50; margin-top: 10px; font-weight: bold;">БЕСПЛАТНЫЙ КЕЙС!</div>'}
+                </div>
+                <div style="max-height: 300px; overflow-y: auto; margin: 20px 0;">
+                    ${rewardsHTML}
+                </div>
+                <div style="margin-top: 30px;">
+                    <button onclick="closeResults()" 
+                            style="padding: 15px 30px; background: #00adb5; color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; margin: 0 10px;">
+                        ЗАКРЫТЬ
+                    </button>
+                    <button onclick="openAnother()" 
+                            style="padding: 15px 30px; background: #ff9800; color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; margin: 0 10px;">
+                        ОТКРЫТЬ ЕЩЁ
+                    </button>
+                </div>
+            `;
+            
+            overlay.style.display = 'flex';
+        }
+
+        function closeResults() {
+            document.getElementById('result-overlay').style.display = 'none';
+        }
+
+        function openAnother() {
+            closeResults();
+            showSection('cases');
+        }
+
+        // ===================== ДЕМО-РЕЖИМ =====================
+        function openDemoCase() {
+            const caseIds = Object.keys(casesConfig);
+            const randomCaseId = caseIds[Math.floor(Math.random() * caseIds.length)];
+            const caseData = casesConfig[randomCaseId];
+            
+            const quantity = Math.floor(Math.random() * 3) + 1;
+            const rewards = [];
+            
+            for (let i = 0; i < quantity; i++) {
+                rewards.push(generateReward(caseData.rewards));
+            }
+            
+            const totalCost = caseData.cost * quantity;
+            const totalValue = rewards.reduce((sum, reward) => sum + reward.value, 0);
+            
+            const overlay = document.getElementById('result-overlay');
+            const container = document.getElementById('result-container');
+            
+            let rewardsHTML = '';
+            rewards.forEach((reward, index) => {
+                rewardsHTML += `
+                    <div style="background: rgba(0, 173, 181, 0.1); border-radius: 10px; padding: 15px; margin: 10px 0; text-align: center;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">${reward.name.split(' ')[0]}</div>
+                        <div style="font-size: 16px; margin-bottom: 5px;">${reward.name}</div>
+                        <div style="color: #ff9800; font-size: 18px; font-weight: bold;">${reward.value} ⭐</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = `
+                <div style="font-size: 24px; color: #4CAF50; margin-bottom: 20px; font-weight: bold;">
+                    🎮 ДЕМО-РЕЖИМ
+                </div>
+                <div style="margin: 20px 0; font-size: 18px;">
+                    <div style="color: #bbbbbb; margin-bottom: 15px;">Это демо-режим! Награды не добавлены в инвентарь.</div>
+                    <div>Открыто: <strong>${quantity}</strong> ${caseData.name}</div>
+                    <div>Стоимость (в реальной игре): <strong>${totalCost}</strong> ⭐</div>
+                    <div>Получено бы: <strong>${totalValue}</strong> ⭐</div>
+                </div>
+                <div style="max-height: 300px; overflow-y: auto; margin: 20px 0;">
+                    ${rewardsHTML}
+                </div>
+                <div style="margin-top: 30px;">
+                    <button onclick="closeResults()" 
+                            style="padding: 15px 30px; background: #00adb5; color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer;">
+                        ЗАКРЫТЬ
+                    </button>
+                </div>
+            `;
+            
+            overlay.style.display = 'flex';
+        }
+
+        // ===================== TELEGRAM STARS МОНЕТИЗАЦИЯ =====================
+        async function depositStars(amount) {
+            if (!window.Telegram || !Telegram.WebApp) {
+                showNotification("Пополнение доступно только в Telegram", "error");
+                return;
+            }
+
+            // Создаем платеж через Telegram Stars
+            const paymentData = {
+                title: `Пополнение на ${amount} игровых звезд`,
+                description: `${amount} звезд будут добавлены на ваш игровой баланс`,
+                payload: `deposit_${amount}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                currency: "XTR",
+                prices: [
+                    {
+                        label: `${amount} Telegram Stars`,
+                        amount: amount * 100 // В центах (100 центов = 1 звезда)
+                    }
+                ]
+            };
+
+            try {
+                Telegram.WebApp.openInvoice(paymentData, async (status) => {
+                    if (status === 'paid') {
+                        // Успешная оплата
+                        state.balance += amount;
+                        state.totalDeposited += amount;
+                        
+                        saveState();
+                        updateUI();
+                        
+                        showNotification(`✅ Успешно! ${amount} звезд добавлено на баланс`, "success");
+                        
+                        // Бонус за крупное пополнение
+                        if (amount >= 1000) {
+                            setTimeout(() => {
+                                showNotification("🎁 Вы получили бонус за пополнение от 1000 Telegram Stars!", "success");
+                            }, 1000);
+                        }
+                    } else if (status === 'failed') {
+                        showNotification("❌ Оплата не прошла", "error");
+                    } else if (status === 'cancelled') {
+                        showNotification("⚠️ Оплата отменена", "info");
+                    } else if (status === 'pending') {
+                        showNotification("⏳ Платеж обрабатывается...", "info");
+                    }
+                });
+            } catch (error) {
+                console.error("Payment error:", error);
+                showNotification("Ошибка при создании платежа", "error");
+            }
+        }
+
+        function depositCustomStars() {
+            const input = document.getElementById('custom-amount');
+            const amount = parseInt(input.value);
+            
+            if (!amount || amount <= 0) {
+                showNotification("Введите корректную сумму", "error");
+                return;
+            }
+            
+            if (amount > 10000) {
+                showNotification("Максимальная сумма пополнения: 10,000 Telegram Stars", "error");
+                return;
+            }
+            
+            if (amount < 10) {
+                showNotification("Минимальная сумма пополнения: 10 Telegram Stars", "error");
+                return;
+            }
+            
+            depositStars(amount);
+            input.value = '';
+        }
+
+        // ===================== ПРОФИЛЬ =====================
+        function updateProfile() {
+            document.getElementById('profile-balance').textContent = state.balance;
+            document.getElementById('total-deposited').textContent = state.totalDeposited;
+            document.getElementById('total-spent').textContent = state.totalSpent;
+            document.getElementById('cases-opened').textContent = state.casesOpened;
+            
+            const inventoryValue = state.inventory.reduce((sum, item) => sum + item.totalValue, 0);
+            document.getElementById('inventory-value').textContent = inventoryValue;
+            
+            if (window.Telegram && Telegram.WebApp) {
+                const user = Telegram.WebApp.initDataUnsafe.user;
+                if (user) {
+                    document.getElementById('user-id').textContent = user.id;
+                    state.userId = user.id;
+                }
+            }
+            
+            updateInventory();
+        }
+
+        function updateInventory() {
+            const container = document.getElementById('inventory-container');
+            
+            if (state.inventory.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #bbbbbb;">
+                        📦 Инвентарь пуст<br>
+                        <small>Откройте кейсы, чтобы получить предметы</small>
+                    </div>
+                `;
+                return;
+            }
+            
+            let inventoryHTML = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px;">';
+            
+            state.inventory.forEach(item => {
+                inventoryHTML += `
+                    <div style="background: rgba(0, 173, 181, 0.1); border-radius: 10px; padding: 15px; text-align: center;">
+                        <div style="font-size: 24px;">${item.name.split(' ')[0]}</div>
+                        <div style="font-size: 12px; margin: 5px 0;">${item.name}</div>
+                        <div style="color: #ff9800; font-size: 14px;">${item.value} ⭐</div>
+                        <div style="font-size: 11px; color: #bbbbbb; margin-top: 5px;">x${item.quantity}</div>
+                    </div>
+                `;
+            });
+            
+            inventoryHTML += '</div>';
+            container.innerHTML = inventoryHTML;
+        }
+
+        // ===================== ДРУЗЬЯ =====================
+        function updateFriends() {
+            document.getElementById('promo-code').textContent = state.promoCode;
+            document.getElementById('invited-count').textContent = state.invitedCount;
+            document.getElementById('referral-bonuses').textContent = state.referralBonuses;
+        }
+
+        function copyPromoCode() {
+            const code = document.getElementById('promo-code').textContent;
+            navigator.clipboard.writeText(code)
+                .then(() => showNotification("Промокод скопирован!", "success"))
+                .catch(() => {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = code;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showNotification("Промокод скопирован!", "success");
+                });
+        }
+
+        // ===================== КОНКУРСЫ =====================
+        function updateContests() {
+            const leaderboard = document.getElementById('leaderboard');
+            leaderboard.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin: 10px 0; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 5px;">
+                    <span>1. 👑 TopPlayer</span>
+                    <span>15,000 ⭐</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin: 10px 0; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 5px;">
+                    <span>2. 🥈 ProGamer</span>
+                    <span>12,500 ⭐</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin: 10px 0; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 5px;">
+                    <span>3. 🥉 LuckyOne</span>
+                    <span>10,000 ⭐</span>
+                </div>
+            `;
+        }
+
+        function claimDailyBonus() {
+            const today = new Date().toDateString();
+            
+            if (state.lastDailyBonus === today) {
+                showNotification("Вы уже получали бонус сегодня", "error");
+                return;
+            }
+            
+            const bonus = Math.floor(Math.random() * 50) + 50;
+            state.balance += bonus;
+            state.lastDailyBonus = today;
+            
+            saveState();
+            updateUI();
+            
+            showNotification(`🎁 Ежедневный бонус: ${bonus} Telegram Stars!`, "success");
+        }
+
+        // ===================== БЕСПЛАТНЫЕ КЕЙСЫ =====================
+        function openFreeCase(type) {
+            if (type === 'daily') {
+                showNotification("Ежедневный кейс доступен завтра!", "info");
+            } else if (type === 'promo') {
+                showNotification("Активируйте промокод друга!", "info");
+            }
+        }
+
+        // ===================== СОХРАНЕНИЕ =====================
+        function saveState() {
+            localStorage.setItem('casesAppState', JSON.stringify(state));
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('casesAppState');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                state = { ...state, ...parsed };
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('balance').textContent = state.balance;
+        }
+
+        // ===================== ИНИЦИАЛИЗАЦИЯ =====================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadState();
+            
+            if (window.Telegram && Telegram.WebApp) {
+                Telegram.WebApp.ready();
+                Telegram.WebApp.expand();
+                
+                const user = Telegram.WebApp.initDataUnsafe.user;
+                if (user) {
+                    state.userId = user.id;
+                    console.log('Telegram user loaded:', user);
+                    
+                    // Можно добавить начальный бонус новым пользователям
+                    if (!localStorage.getItem('welcomeBonusGiven')) {
+                        state.balance += 100;
+                        saveState();
+                        updateUI();
+                        localStorage.setItem('welcomeBonusGiven', 'true');
+                        showNotification("🎁 Добро пожаловать! Получите 100 звезд в подарок!", "success");
+                    }
+                }
+                
+                Telegram.WebApp.setHeaderColor('#0f3460');
+                Telegram.WebApp.setBackgroundColor('#1a1a2e');
+            } else {
+                // Режим для тестирования вне Telegram
+                console.log('Running outside Telegram');
+                state.balance = 1000; // Тестовый баланс
+                updateUI();
+                showNotification("⚠️ Тестовый режим. В Telegram используйте реальные Telegram Stars", "info");
+            }
+            
+            updateUI();
+        });
+
+        // Функция для тестирования (можно удалить в продакшене)
+        function addTestBalance() {
+            state.balance += 1000;
+            saveState();
+            updateUI();
+            showNotification("Тестовые 1000 звезд добавлены", "success");
+        }
+    </script>
+</body>
+    </html>
